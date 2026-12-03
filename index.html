@@ -102,6 +102,10 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--ye);outline-of
 .voice select{flex:1 1 0;width:100%;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:0 12px;font-weight:700;font-size:15px}
 .voice .ghost{flex:none;padding:0 14px}
 .warn{background:var(--co2);color:var(--ink);border-radius:16px;padding:10px 14px;font-size:14px;margin:0 0 14px}
+.stats{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:6px;background:var(--co);color:#fff;border-radius:20px;padding:10px 8px;margin-bottom:14px;box-shadow:0 4px 0 #d94d66;text-align:center;font-size:12px;line-height:1.3}
+.stats b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:340px){.stats b{font-size:15px}}
+.stats button{background:none;color:#fff3b0;font-size:12px;font-weight:800;min-height:24px;padding:0;text-decoration:underline}
 .ver{text-align:center;font-size:12px;color:var(--mute);margin-top:26px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -110,7 +114,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--ye);outline-of
 <div class="app" id="app"><p class="center j">이야기책을 펼치는 중…</p></div>
 <script>
 (function(){
-var VER='버전 12월 3일-1';
+var VER='버전 12월 3일-2';
 /* ---------- 캐릭터 ---------- */
 const CH={M:{n:"Mina",k:"bunny"},L:{n:"Leo",k:"bear"},C:{n:"Coco",k:"cat"},S:{n:"Sam",k:"fox"},P:{n:"Pip",k:"peng"}};
 const COL={bunny:"#ffffff",bear:"#c38b5f",cat:"#ffb85c",fox:"#ff8a4c",peng:"#3d4260"};
@@ -266,11 +270,44 @@ const DAYS=[
 ];
 
 /* ---------- 저장 ---------- */
-let S={done:[],streak:0,last:"",rate:1,voice:""};
-try{Object.assign(S,JSON.parse(localStorage.getItem("mina100")||"{}"))}catch(e){}
-const save=()=>{try{localStorage.setItem("mina100",JSON.stringify(S))}catch(e){}};
+// 별명마다 기록을 따로 저장한다 (이 휴대폰 안에만). 관리 시트에는 '[미나] 별명'으로 적힌다.
+const SHEET_URL='https://script.google.com/macros/s/AKfycbxWxYyKhZRBXWLvybgvFVnCFL4QsaugQuWPJd8WuDf-HHP1FkOXHjcJGxBdcwQJTexrmA/exec';
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const blank=()=>({done:[],dates:[],streak:0,last:"",rate:1,voice:"",reps:0,checks:0,lastScore:""});
+let NICK=LS.get("mina100.cur")||"";
+const users=()=>{try{return JSON.parse(LS.get("mina100.users"))||[]}catch(e){return []}};
+function loadS(){const s=blank();try{const x=JSON.parse(LS.get("mina100:"+NICK));if(x)Object.assign(s,x)}catch(e){}return s}
+let S=NICK?loadS():blank();
+const save=()=>{if(NICK)LS.set("mina100:"+NICK,JSON.stringify(S))};
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const today=()=>ymd(new Date());
+// 어제나 오늘 공부했으면 연속 기록이 살아 있고, 그보다 오래 쉬면 0일로 보인다.
+const streakNow=()=>{const y=ymd(new Date(Date.now()-864e5));return S.last==today()||S.last==y?S.streak:0};
+function report(ev,info){if(!SHEET_URL||!NICK)return;
+  const body=JSON.stringify({nick:"[미나] "+NICK,ev,info:info||"",streak:streakNow(),level:"미나의 뉴욕 100일",courses:S.done.length,reps:S.reps,checks:S.checks,lastScore:S.lastScore,done:S.dates.length});
+  try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body}).catch(()=>{})}catch(e){}}
+function login(n){n=String(n).trim().slice(0,12);if(!n)return;NICK=n;LS.set("mina100.cur",n);
+  const us=users().filter(x=>x!==n);us.unshift(n);LS.set("mina100.users",JSON.stringify(us.slice(0,20)));
+  S=loadS();
+  // 별명 기능 전에 이 기기에서 공부한 기록이 있으면 처음 들어온 별명에 옮겨 준다.
+  const old=LS.get("mina100");if(old&&!S.done.length){try{const o=JSON.parse(old);Object.assign(S,o);if(!S.dates||!S.dates.length)S.dates=o.last?[o.last]:[];try{localStorage.removeItem("mina100")}catch(e){}}catch(e){}}
+  save();pickVoice();home();report("들어옴","미나 Day "+nextDay())}
+function logout(){stopRec();NICK="";LS.set("mina100.cur","");S=blank();vLogin()}
+function vLogin(){
+  stopSpeak();const us=users();
+  app.innerHTML=`<div class="top"><h1>미나의 뉴욕 100일</h1></div>
+  <div class="hero">${scene(6)}<h2>별명으로 시작하기</h2>
+  <p>비밀번호 없이 별명만 넣으면 돼요. 별명마다 진도와 연속 학습일이 따로 쌓여서, 한 휴대폰을 가족이 함께 써도 괜찮아요.</p>
+  <form id="lf" style="margin:0 4px"><label for="nick" style="font-weight:800">별명</label>
+  <input id="nick" maxlength="12" autocomplete="nickname" placeholder="예) 수민" required style="display:block;width:100%;min-height:48px;margin:6px 0 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:17px;padding:0 14px">
+  <button class="big" type="submit">시작하기</button></form>
+  ${us.length?`<p style="font-weight:800;margin:20px 4px 8px;color:var(--ink)">이 기기에서 쓴 별명</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 4px">${us.map(u=>`<button class="ghost" data-user="${esc(u)}">${esc(u)}</button>`).join("")}</div>`:""}
+  <p class="note">실명 대신 별명을 써 주세요. 별명과 공부 기록(진도·연속 학습일·발음 점수)은 선생님(관리자)이 볼 수 있어요.</p></div>
+  <p class="ver">${VER}</p>`;
+  document.getElementById("lf").onsubmit=e=>{e.preventDefault();login(document.getElementById("nick").value)};
+  app.querySelectorAll("[data-user]").forEach(b=>b.onclick=()=>login(b.dataset.user));
+  window.scrollTo(0,0);
+}
 const nextDay=()=>{for(let i=1;i<=100;i++)if(S.done.indexOf(i)<0)return i;return 100};
 
 /* ---------- 미국 원어민 목소리 ---------- */
@@ -327,7 +364,9 @@ function home(){
   stopSpeak();
   const n=nextDay(),pct=S.done.length;
   const cheer=pct==0?"미나랑 같이 뉴욕으로 떠나 볼까요?":pct>=100?"100일 완주! 정말 대단해요!":`벌써 ${pct}일 완료! 오늘도 10분만 함께해요.`;
-  app.innerHTML=`<div class="top"><h1>미나의 뉴욕 100일</h1><span class="pill">연속 ${S.streak}일</span></div>
+  if(!NICK)return vLogin();
+  app.innerHTML=`<div class="top"><h1>미나의 뉴욕 100일</h1></div>
+  <div class="stats"><div><b>${esc(NICK)} 님</b><button id="lo">별명 바꾸기</button></div><div><b>Day ${n}</b>진도</div><div><b>${S.dates.length}일</b>학습일</div><div><b>${streakNow()}일</b>연속</div></div>
   ${voiceTip()}
   <div class="hero">${scene(n)}<h2>Day ${n} · ${DAYS[n-1][0]}</h2><p>${cheer}<br>스토리 듣기 → 듣기 퀴즈 → 따라 말하기(발음 점수) · 약 10분</p>
   <div class="bar" style="margin:0 4px 14px"><i style="width:${pct}%"></i></div>
@@ -341,6 +380,7 @@ function home(){
   const sel=document.getElementById("vs");fillVoices(sel);
   sel.onchange=()=>{S.voice=sel.value;save();voice=voices.find(v=>v.name===S.voice)||voice;speak("Hi, I'm Mina. Nice to meet you!","M")};
   document.getElementById("vt").onclick=()=>speak("Hi, I'm Mina. Nice to meet you!","M");
+  document.getElementById("lo").onclick=logout;
   document.getElementById("go").onclick=()=>lesson(n);
   app.querySelectorAll(".d:not(.lock)").forEach(b=>b.onclick=()=>lesson(+b.dataset.d));
   window.scrollTo(0,0);
@@ -457,7 +497,7 @@ function mic(l){
   const done=()=>{clearTimeout(recTimer);if(REC===r)REC=null};
   r.onresult=e=>{if(got)return;got=true;done();const res=e.results[0],alts=[];for(let k=0;k<res.length;k++)alts.push(res[k].transcript);
     const best=alts.map(a=>Object.assign({a},grade(l.en,a))).sort((x,y)=>y.score-x.score)[0];
-    const pass=best.score>=70;if(pass&&L.cnt<3)L.cnt++;
+    const pass=best.score>=70;if(pass&&L.cnt<3)L.cnt++;S.checks=(S.checks||0)+1;S.lastScore=best.score;save();
     L.res=Object.assign({},best,{pass});L.msg="";try{r.stop()}catch(x){}shadow();
     if(pass&&L.cnt<3)setTimeout(()=>speak(l.en,l.w),700)};
   r.onerror=e=>{if(got)return;got=true;done();
@@ -514,8 +554,11 @@ function finish(){
   stopRec();
   const t=today(),y=ymd(new Date(Date.now()-864e5));
   if(S.last!=t){S.streak=S.last==y?S.streak+1:1;S.last=t}
-  if(S.done.indexOf(L.day)<0)S.done.push(L.day);save();
+  if(S.dates.indexOf(t)<0)S.dates.push(t);
+  if(S.done.indexOf(L.day)<0)S.done.push(L.day);
   const u=Math.floor((L.day-1)/10),avg=L.best.length?Math.round(L.best.reduce((a,b)=>a+b,0)/L.best.length):null;
+  S.reps=(S.reps||0)+9;if(avg!=null)S.lastScore=avg;save();
+  report("미나 Day "+L.day+" 완료","퀴즈 "+L.score+"/4"+(avg!=null?" · 발음 "+avg+"점":""));
   app.innerHTML=`<div class="hero center" style="margin-top:20px"><svg class="scene" viewBox="0 0 360 200" aria-hidden="true"><rect width="360" height="200" fill="${SKY[u]}"/>
   ${[[40,40,"#ff6f86"],[90,24,"#ffc93c"],[290,30,"#2cc39a"],[320,70,"#ff6f86"],[60,90,"#2cc39a"],[250,16,"#ffc93c"]].map(([x,y,c],i)=>`<rect x="${x}" y="${y}" width="10" height="16" rx="3" fill="${c}" transform="rotate(${i*35} ${x} ${y})"/>`).join("")}
   <rect y="150" width="360" height="50" fill="${GND[u]}"/>${chr("M",180,100,1.15)}</svg>
