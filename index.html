@@ -96,7 +96,11 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--ye);outline-of
 .back{background:var(--card);width:44px;flex:none;padding:0;box-shadow:0 3px 0 var(--line);font-size:22px}
 .speed{background:var(--card);padding:0 12px;font-size:14px;font-weight:800;box-shadow:0 3px 0 var(--line);white-space:nowrap;flex:none}
 .lt h1{font-size:20px}
-.voice{background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:0 4px 0 var(--line);margin-top:22px}
+.voice{background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:0 4px 0 var(--line);margin:0 0 16px}
+.vnote{font-size:13px;color:var(--mute);margin:8px 0 0}
+.voice details{margin-top:8px;font-size:14px}
+.voice summary{cursor:pointer;font-weight:800;color:var(--co);min-height:32px;display:list-item}
+.voice ol{padding-left:20px;margin:8px 0}.voice li{margin:4px 0}.voice details p{margin:6px 0;color:var(--mute)}
 .voice label{display:block;font-weight:800;margin-bottom:6px}
 .voice .vr{display:flex;gap:8px}
 .voice select{flex:1 1 0;width:100%;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:0 12px;font-weight:700;font-size:15px}
@@ -114,7 +118,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--ye);outline-of
 <div class="app" id="app"><p class="center j">이야기책을 펼치는 중…</p></div>
 <script>
 (function(){
-var VER='버전 12월 3일-2';
+var VER='버전 12월 3일-3';
 /* ---------- 캐릭터 ---------- */
 const CH={M:{n:"Mina",k:"bunny"},L:{n:"Leo",k:"bear"},C:{n:"Coco",k:"cat"},S:{n:"Sam",k:"fox"},P:{n:"Pip",k:"peng"}};
 const COL={bunny:"#ffffff",bear:"#c38b5f",cat:"#ffb85c",fox:"#ff8a4c",peng:"#3d4260"};
@@ -322,7 +326,8 @@ function pickVoice(){
   try{const all=synth.getVoices().filter(v=>/^en[-_]US/i.test(v.lang)&&!JUNK.test(v.name));
     voices=all.sort((a,b)=>vScore(b)-vScore(a));
     voice=voices.find(v=>v.name===S.voice)||voices[0]||null;
-    const sel=document.getElementById("vs");if(sel&&sel.options.length!==voices.length)fillVoices(sel);
+    // 목소리 목록은 몇 초 늦게 오기도 해서, 홈 화면에 있을 때 개수가 바뀌면 칸을 다시 그린다.
+    const box=document.querySelector(".voice");if(box&&box.dataset.n!=String(voices.length)){const t=document.createElement("div");t.innerHTML=voiceBox();box.replaceWith(t.firstElementChild);bindVoice()}
   }catch(e){}
 }
 function fillVoices(sel){sel.innerHTML=voices.length?voices.map(v=>`<option value="${esc(v.name)}"${voice&&v.name===voice.name?" selected":""}>${esc(v.name.replace(/^(Microsoft|Google)\s*/,"").replace(/\s*\(.*?English.*?\)/,""))}</option>`).join(""):`<option>기본 미국 목소리</option>`}
@@ -353,12 +358,31 @@ const app=document.getElementById("app");
 const UA=navigator.userAgent||"",IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),AND=/Android/i.test(UA);
 
 /* ---------- 홈 ---------- */
-function voiceTip(){
+// 휴대폰 브라우저는 휴대폰에 깔린 목소리만 쓸 수 있어서, 목소리가 하나뿐이면 더 받는 방법을 알려 준다.
+function moreVoices(){
+  if(IOS)return `<ol><li>아이폰 <b>설정</b> → <b>손쉬운 사용</b> → <b>읽기 및 말하기</b> → <b>음성</b> → <b>영어</b>로 들어가요.</li>
+   <li>미국 목소리 중 <b>Ava</b>, <b>Zoe</b>, <b>Evan</b>, <b>Nathan</b> 같은 이름을 눌러 <b>향상된 음질</b>(또는 프리미엄)을 내려받아요. 와이파이에서 받는 게 좋아요.</li>
+   <li>사파리를 완전히 닫았다가 다시 열면 이 목록에 새 목소리가 생겨요.</li></ol>
+   <p>아이폰 버전에 따라 사파리가 일부 목소리만 보여 줄 수도 있어요. 그럴 땐 Samantha도 미국 원어민 발음이라 그대로 쓰셔도 괜찮아요.</p>`;
+  if(AND)return `<p>안드로이드는 크롬이 휴대폰에 설정된 목소리 하나만 써요. 그 목소리를 휴대폰 설정에서 바꾸면 돼요.</p>
+   <ol><li><b>설정</b> → <b>일반</b>(또는 시스템) → <b>글자 읽어주기</b>(또는 텍스트 음성 변환)로 들어가요.</li>
+   <li><b>기본 엔진</b>을 <b>Google 음성 인식 및 합성</b>으로 바꿔요.</li>
+   <li>옆의 톱니바퀴 → <b>음성 데이터 설치</b> → <b>English (United States)</b>를 누르고, 목소리 1·2·3… 중 마음에 드는 것을 골라요.</li>
+   <li>크롬을 닫았다가 다시 열어요.</li></ol>
+   <p>휴대폰마다 메뉴 이름이 조금씩 달라요.</p>`;
+  return `<p>컴퓨터에서는 <b>Edge</b>로 열면 Jenny·Aria·Guy처럼 자연스러운 미국 목소리를 여러 개 고를 수 있어요.</p>`;
+}
+function bindVoice(){
+  const sel=document.getElementById("vs");if(!sel)return;fillVoices(sel);
+  sel.onchange=()=>{S.voice=sel.value;save();voice=voices.find(v=>v.name===S.voice)||voice;speak("Hi, I'm Mina. Nice to meet you!","M")};
+  document.getElementById("vt").onclick=()=>speak("Hi, I'm Mina. Nice to meet you!","M");
+}
+function voiceBox(){
   if(!synth)return `<p class="warn">이 브라우저에서는 영어 소리가 나오지 않아요. <b>${IOS?"사파리":"크롬"}</b>로 이 링크를 열어 주세요.</p>`;
-  if(voices.length&&voice&&vScore(voice)>=30)return "";
-  if(IOS)return `<p class="warn">더 자연스러운 미국 발음: <b>설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성 → 영어 → 미국</b>에서 <b>Ava</b>나 <b>Zoe</b>의 향상된 음질을 내려받은 뒤, 사파리를 다시 열어 주세요.</p>`;
-  if(AND)return `<p class="warn">더 자연스러운 미국 발음: <b>크롬</b>으로 열고, 목소리에서 <b>Google US English</b>를 골라 주세요.</p>`;
-  return `<p class="warn">더 자연스러운 미국 발음: <b>Edge</b>로 열면 Jenny·Aria·Guy 같은 원어민 목소리를 쓸 수 있어요.</p>`;
+  const one=voices.length<=1;
+  return `<div class="voice" data-n="${voices.length}"><label for="vs">미국 원어민 목소리</label><div class="vr"><select id="vs"></select><button class="ghost" id="vt">들어 보기</button></div>
+  <p class="vnote">${voices.length?`이 휴대폰에 있는 미국 목소리: <b>${voices.length}개</b>${one?" (지금은 하나뿐이에요)":" · 눌러서 바꿀 수 있어요"}`:"미국 목소리를 찾는 중이에요. 이 글이 계속 보이면 아래 방법으로 목소리를 받아 주세요."}</p>
+  <details${one?" open":""}><summary>목소리 더 받는 방법</summary>${moreVoices()}</details></div>`;
 }
 function home(){
   stopSpeak();
@@ -367,19 +391,15 @@ function home(){
   if(!NICK)return vLogin();
   app.innerHTML=`<div class="top"><h1>미나의 뉴욕 100일</h1></div>
   <div class="stats"><div><b>${esc(NICK)} 님</b><button id="lo">별명 바꾸기</button></div><div><b>Day ${n}</b>진도</div><div><b>${S.dates.length}일</b>학습일</div><div><b>${streakNow()}일</b>연속</div></div>
-  ${voiceTip()}
+  ${voiceBox()}
   <div class="hero">${scene(n)}<h2>Day ${n} · ${DAYS[n-1][0]}</h2><p>${cheer}<br>스토리 듣기 → 듣기 퀴즈 → 따라 말하기(발음 점수) · 약 10분</p>
   <div class="bar" style="margin:0 4px 14px"><i style="width:${pct}%"></i></div>
   <button class="big" id="go">${S.done.indexOf(n)>=0?"다시 복습하기":"오늘의 레슨 시작"}</button></div>
   ${UNITS.map((u,ui)=>`<div class="unit"><h3>${ui+1}단원 · ${u}</h3><span>Day ${ui*10+1}–${ui*10+10}</span></div>
   <div class="days">${Array.from({length:10},(_,i)=>{const d=ui*10+i+1,dn=S.done.indexOf(d)>=0,lk=d>n;
    return `<button class="d ${dn?"done":d==n?"now":lk?"lock":""}" data-d="${d}" ${lk?"disabled aria-disabled=true":""} aria-label="Day ${d} ${DAYS[d-1][0]}">${d}</button>`}).join("")}</div>`).join("")}
-  <div class="voice"><label for="vs">미국 원어민 목소리</label><div class="vr"><select id="vs"></select><button class="ghost" id="vt">들어 보기</button></div>
-  <p class="note" style="text-align:left;margin-top:8px">미국 영어(en-US) 목소리만 보여요. 맨 위가 이 기기에서 가장 자연스러운 목소리예요.</p></div>
   <p class="note">진도는 이 휴대폰(브라우저)에 저장돼요.</p><p class="ver">${VER}</p>`;
-  const sel=document.getElementById("vs");fillVoices(sel);
-  sel.onchange=()=>{S.voice=sel.value;save();voice=voices.find(v=>v.name===S.voice)||voice;speak("Hi, I'm Mina. Nice to meet you!","M")};
-  document.getElementById("vt").onclick=()=>speak("Hi, I'm Mina. Nice to meet you!","M");
+  bindVoice();
   document.getElementById("lo").onclick=logout;
   document.getElementById("go").onclick=()=>lesson(n);
   app.querySelectorAll(".d:not(.lock)").forEach(b=>b.onclick=()=>lesson(+b.dataset.d));
