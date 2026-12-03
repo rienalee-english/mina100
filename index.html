@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+// 카톡·라인·인스타 같은 앱 안 브라우저에서는 소리와 마이크가 막혀 있어서
+// 휴대폰 기본 브라우저(크롬·사파리)로 자동으로 다시 열어 준다.
+(function(){
+  var ua = navigator.userAgent || '', url = location.href;
+  if (/[?&](inapp=stay|openExternalBrowser=1)/.test(url)) return;
+  var stay = url + (url.indexOf('?') < 0 ? '?' : '&') + 'inapp=stay';
+  if (/KAKAOTALK/i.test(ua)) { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url); return; }
+  if (/\bLine\//.test(ua)) { location.href = url + (url.indexOf('?') < 0 ? '?' : '&') + 'openExternalBrowser=1'; return; }
+  if (/Android/i.test(ua) && /(NAVER|Instagram|FBAN|FBAV|DaumApps|; wv\))/i.test(ua)) {
+    location.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(stay) + ';end';
+  }
+})();
+</script>
+<title>미나의 뉴욕 100일</title>
+<meta name="description" content="토끼 미나와 함께하는 100일 미국 영어회화. 듣고, 따라 말하고, 발음 점수까지!">
+<meta property="og:title" content="미나의 뉴욕 100일 · 하루 10분 영어회화">
+<meta property="og:description" content="토끼 미나와 함께 뉴욕에서 100일! 미국 원어민 발음 듣고, 따라 말하고, 발음 점수까지 받아요.">
+<meta property="og:image" content="https://rienalee-english.github.io/mina100/thumb.png">
+<meta property="og:url" content="https://rienalee-english.github.io/mina100/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ff6f86">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 귀엽고 다정한 그림책 같은 영어 회화 앱, 칭찬 많이
+   IDEA: 토끼 미나가 뉴욕에서 보내는 100일 - 매일 한 장씩 넘기는 그림 이야기책
+   COLOUR and TYPE: 크림핑크 바탕, 코랄 메인, 민트 보조, 노랑 포인트 / Jua + Nunito
+   휴대폰 대응: light-dark() 같은 최신 문법을 쓰지 않아 예전 아이폰·삼성 인터넷에서도 색이 나온다. */
+:root{--bg:#fff4ef;--card:#ffffff;--ink:#2b2340;--mute:#7d7290;--co:#ff6f86;--co2:#ffe1e6;--mi:#1fae86;--mi2:#d8f7ec;--ye:#ffc93c;--line:#f1dfe0}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1826;--card:#2a2336;--ink:#f6eefc;--mute:#b7aac8;--co2:#4a2c3a;--mi:#2cc39a;--mi2:#1f3e37;--line:#3b3249}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,.j{font-family:Jua,Nunito,sans-serif;font-weight:400;margin:0}
+.app{max-width:560px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-right)) 40px max(14px,env(safe-area-inset-left))}
+button,select{font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
+button{cursor:pointer;border:0;min-height:44px;border-radius:16px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,select:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.top h1{font-size:26px;flex:1 1 150px;line-height:1.15}
+.pill{background:var(--card);border-radius:99px;padding:6px 12px;font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 2px 0 var(--line)}
+.scene{width:100%;height:auto;border-radius:24px;display:block;box-shadow:0 4px 0 var(--line)}
+.hero{background:var(--card);border-radius:28px;padding:14px;box-shadow:0 5px 0 var(--line);margin-bottom:22px}
+.hero h2{font-size:28px;line-height:1.15;margin:14px 4px 4px}
+.hero p{margin:0 4px 14px;color:var(--mute)}
+.big{display:block;width:100%;background:var(--co);color:#fff;font-family:Jua,sans-serif;font-size:22px;padding:14px;box-shadow:0 5px 0 #d94d66}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #d94d66}
+.big.mint{background:var(--mi);box-shadow:0 5px 0 #168a69}
+.big:disabled{opacity:.45;cursor:default}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mi);border-radius:99px;transition:width .4s}
+.unit{margin:22px 0 8px}.unit h3{font-size:21px;display:inline;margin-right:8px}.unit span{color:var(--mute);font-size:14px;white-space:nowrap}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.d{height:auto;aspect-ratio:1/1;border-radius:50%;background:var(--card);font-weight:800;box-shadow:0 4px 0 var(--line);font-size:15px;padding:0}
+.d.done{background:var(--mi);color:#fff;box-shadow:0 4px 0 #168a69}
+.d.now{background:var(--co);color:#fff;box-shadow:0 4px 0 #d94d66;animation:bob 1.6s ease-in-out infinite}
+.d.lock{opacity:.4;cursor:default}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.tabs{display:flex;background:var(--card);border-radius:18px;padding:4px;gap:4px;margin:12px 0}
+.tabs button{flex:1;background:none;font-family:Jua,sans-serif;font-size:18px;color:var(--mute)}
+.tabs button.on{background:var(--co2);color:var(--co)}
+.steps{display:flex;gap:6px;margin:0 0 10px;width:100%}.steps i{flex:1;height:8px;border-radius:9px;background:var(--line)}.steps i.on{background:var(--co)}
+.msg{display:flex;gap:10px;align-items:flex-end;margin:12px 0;animation:pop .35s ease-out}
+.msg.me{flex-direction:row-reverse}
+.av{width:46px;height:46px;flex:none}
+.bub{display:block;background:var(--card);border-radius:20px 20px 20px 6px;padding:10px 14px;box-shadow:0 3px 0 var(--line);text-align:left;font-weight:600;max-width:calc(100% - 60px);font-size:17px}
+.me .bub{border-radius:20px 20px 6px 20px;background:var(--co2)}
+.bub small{display:block;color:var(--mute);font-size:13px;font-weight:600}
+.bub .ko{display:block;color:var(--mi);font-size:15px;margin-top:4px;border-top:1px dashed var(--line);padding-top:4px}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.row{display:flex;gap:10px;margin-top:14px}.row>*{flex:1 1 0}
+.ghost{background:var(--card);box-shadow:0 4px 0 var(--line);font-weight:800;padding:8px 10px}
+.ghost.on{background:var(--ye);color:#2b2340}
+.ghost:disabled{opacity:.5}
+.q{background:var(--card);border-radius:24px;padding:18px;box-shadow:0 5px 0 var(--line)}
+.q h3{font-size:22px;margin-bottom:12px}
+.play{width:84px;height:84px;border-radius:50%;background:var(--co);color:#fff;display:block;margin:6px auto 16px;box-shadow:0 5px 0 #d94d66}
+.play svg{width:36px;height:36px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);margin:8px 0;padding:12px 14px;font-weight:700;box-shadow:0 3px 0 var(--line)}
+.opt.ok{background:var(--mi2);color:var(--mi);box-shadow:0 3px 0 var(--mi)}
+.opt.no{background:var(--co2);color:var(--co)}
+.blank{font-size:20px;font-weight:800;text-align:center;margin:0 0 6px}
+.dots{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.dots i{width:22px;height:22px;border-radius:50%;background:var(--line);transition:.3s}.dots i.on{background:var(--ye);transform:scale(1.15)}
+.say{font-size:23px;font-weight:800;text-align:center;line-height:1.35;margin:4px 0}
+.sayko{text-align:center;color:var(--mute);margin:0 0 4px}
+.note{font-size:13px;color:var(--mute);text-align:center;margin-top:10px}
+.fb{font-family:Jua,sans-serif;font-size:20px;text-align:center;min-height:30px;margin-top:6px}
+.fb .s{font-family:Nunito,sans-serif;font-size:15px;display:block}
+.center{text-align:center}
+.back{background:var(--card);width:44px;flex:none;padding:0;box-shadow:0 3px 0 var(--line);font-size:22px}
+.speed{background:var(--card);padding:0 12px;font-size:14px;font-weight:800;box-shadow:0 3px 0 var(--line);white-space:nowrap;flex:none}
+.lt h1{font-size:20px}
+.voice{background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:0 4px 0 var(--line);margin-top:22px}
+.voice label{display:block;font-weight:800;margin-bottom:6px}
+.voice .vr{display:flex;gap:8px}
+.voice select{flex:1 1 0;width:100%;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:0 12px;font-weight:700;font-size:15px}
+.voice .ghost{flex:none;padding:0 14px}
+.warn{background:var(--co2);color:var(--ink);border-radius:16px;padding:10px 14px;font-size:14px;margin:0 0 14px}
+.ver{text-align:center;font-size:12px;color:var(--mute);margin-top:26px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app"><p class="center j">이야기책을 펼치는 중…</p></div>
+<script>
+(function(){
+var VER='버전 12월 3일-1';
+/* ---------- 캐릭터 ---------- */
+const CH={M:{n:"Mina",k:"bunny"},L:{n:"Leo",k:"bear"},C:{n:"Coco",k:"cat"},S:{n:"Sam",k:"fox"},P:{n:"Pip",k:"peng"}};
+const COL={bunny:"#ffffff",bear:"#c38b5f",cat:"#ffb85c",fox:"#ff8a4c",peng:"#3d4260"};
+function chr(code,x,y,s,flip){
+  const k=CH[code].k,c=COL[k];let ears="",face="";
+  if(k=="bunny")ears=`<ellipse cx="-13" cy="-40" rx="8" ry="24" fill="${c}" stroke="#e8c9cf" stroke-width="2"/><ellipse cx="13" cy="-40" rx="8" ry="24" fill="${c}" stroke="#e8c9cf" stroke-width="2"/><ellipse cx="-13" cy="-38" rx="3.5" ry="15" fill="#ffb3c1"/><ellipse cx="13" cy="-38" rx="3.5" ry="15" fill="#ffb3c1"/>`;
+  if(k=="bear")ears=`<circle cx="-22" cy="-22" r="11" fill="${c}"/><circle cx="22" cy="-22" r="11" fill="${c}"/><circle cx="-22" cy="-22" r="5" fill="#f2c8a5"/><circle cx="22" cy="-22" r="5" fill="#f2c8a5"/>`;
+  if(k=="cat"||k=="fox")ears=`<path d="M-27 -10 L-21 -${k=="fox"?44:38} L-5 -26Z M27 -10 L21 -${k=="fox"?44:38} L5 -26Z" fill="${c}"/><path d="M-21 -16 L-19 -30 L-11 -23Z M21 -16 L19 -30 L11 -23Z" fill="#ffd6c2"/>`;
+  if(k=="fox")face=`<ellipse cx="0" cy="12" rx="16" ry="11" fill="#fff"/>`;
+  if(k=="peng")face=`<ellipse cx="0" cy="6" rx="22" ry="20" fill="#fff"/>`;
+  const mouth=k=="peng"?`<path d="M-5 8 L5 8 L0 14Z" fill="#ffa53c"/>`:`<path d="M-5 9 Q0 14 5 9" stroke="#2b2340" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  const belly=k=="peng"?"#fff":(k=="bunny"?"#fff0f3":"#ffe8d6");
+  return `<g transform="translate(${x},${y}) scale(${flip?-s:s},${s})">
+  <ellipse cx="0" cy="66" rx="30" ry="6" fill="#000" opacity=".12"/>
+  <ellipse cx="0" cy="44" rx="27" ry="24" fill="${c}" stroke="${k=="bunny"?"#e8c9cf":"none"}" stroke-width="2"/>
+  <ellipse cx="0" cy="48" rx="15" ry="14" fill="${belly}"/>
+  ${ears}<circle cx="0" cy="0" r="30" fill="${c}" stroke="${k=="bunny"?"#e8c9cf":"none"}" stroke-width="2"/>${face}
+  <circle cx="-10" cy="-2" r="4.5" fill="#2b2340"/><circle cx="10" cy="-2" r="4.5" fill="#2b2340"/>
+  <circle cx="-8.5" cy="-3.8" r="1.6" fill="#fff"/><circle cx="11.5" cy="-3.8" r="1.6" fill="#fff"/>
+  <ellipse cx="-19" cy="8" rx="5" ry="3" fill="#ff8fa3" opacity=".7"/><ellipse cx="19" cy="8" rx="5" ry="3" fill="#ff8fa3" opacity=".7"/>${mouth}</g>`;
+}
+function av(code,size){return `<svg class="av" viewBox="-36 -66 72 108" aria-hidden="true"${size?` style="width:${size}px;height:${size}px"`:""}>${chr(code,0,0,1)}</svg>`}
+
+/* ---------- 장면 ---------- */
+const SKY=["#bfe6ff","#ffd9c7","#ffe7b8","#c9f0e1","#ffd1e1","#e3d7ff","#cfe8ff","#bdeccf","#ffe3c4","#ffd0d8"];
+const GND=["#9fd3a8","#e8b99a","#d9b38c","#8fcfb5","#f4a9c0","#b9a6ef","#a7c9ee","#7fcf96","#e7b98d","#f3a7b5"];
+function prop(u){
+  const cloud=(x,y)=>`<g fill="#fff" opacity=".9"><circle cx="${x}" cy="${y}" r="14"/><circle cx="${x+16}" cy="${y-6}" r="18"/><circle cx="${x+34}" cy="${y}" r="13"/></g>`;
+  const P=[
+   `${cloud(30,40)}<g transform="translate(230,46) rotate(-8)"><ellipse rx="56" ry="13" fill="#fff"/><path d="M-6 0 L-26 -34 L-12 -34 L14 0Z M-6 2 L-22 30 L-10 30 L12 2Z" fill="#ff6f86"/><path d="M-50 -2 L-60 -24 L-46 -24 L-38 -4Z" fill="#ff6f86"/><g fill="#7cc4f5"><circle cx="20" cy="-3" r="3"/><circle cx="30" cy="-3" r="3"/><circle cx="10" cy="-3" r="3"/></g></g>`,
+   `${cloud(250,36)}<g transform="translate(236,70)"><rect width="96" height="80" rx="6" fill="#fff6ee"/><path d="M-8 4 L48 -34 L104 4Z" fill="#ff6f86"/>${[0,1].map(r=>[0,1,2].map(c=>`<rect x="${12+c*28}" y="${14+r*28}" width="18" height="18" rx="3" fill="#ffc93c"/>`).join("")).join("")}</g>`,
+   `<g transform="translate(270,70)"><path d="M-10 -10 q-8 -14 0 -26 M6 -10 q-8 -14 0 -26 M22 -10 q-8 -14 0 -26" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="-28" y="0" width="64" height="62" rx="12" fill="#fff"/><path d="M36 16 q22 0 22 16 q0 16 -22 16" stroke="#fff" stroke-width="8" fill="none"/><rect x="-28" y="18" width="64" height="14" fill="#8a5a3c"/></g>`,
+   `${cloud(30,34)}<g transform="translate(210,72)"><rect width="128" height="70" rx="18" fill="#ffc93c"/>${[0,1,2,3].map(i=>`<rect x="${10+i*29}" y="12" width="22" height="22" rx="5" fill="#bfe6ff"/>`).join("")}<circle cx="30" cy="72" r="11" fill="#3d4260"/><circle cx="98" cy="72" r="11" fill="#3d4260"/></g>`,
+   `<g transform="translate(250,60)"><path d="M-6 20 q0 -30 26 -30 q26 0 26 30" stroke="#fff" stroke-width="6" fill="none"/><rect x="-22" y="18" width="84" height="76" rx="10" fill="#fff"/><circle cx="20" cy="54" r="12" fill="#ff6f86"/></g>${cloud(40,34)}`,
+   `${[[240,50,"#ff6f86"],[285,36,"#ffc93c"],[322,58,"#2cc39a"]].map(([x,y,c])=>`<path d="M${x} ${y+30} q-6 40 6 70" stroke="#fff" stroke-width="2" fill="none"/><ellipse cx="${x}" cy="${y}" rx="20" ry="25" fill="${c}"/>`).join("")}`,
+   `<g transform="translate(250,40)"><path d="M-60 40 a60 50 0 0 1 120 0Z" fill="#ff6f86"/><path d="M0 40 v58 q0 10 -12 8" stroke="#3d4260" stroke-width="5" fill="none"/></g><g stroke="#7cc4f5" stroke-width="3" stroke-linecap="round">${[30,70,110,150].map(x=>`<path d="M${x} 20 l-6 14 M${x+20} 46 l-6 14"/>`).join("")}</g>`,
+   `<circle cx="310" cy="40" r="22" fill="#ffc93c"/><path d="M150 140 L230 48 L300 140Z" fill="#6bb98a"/><path d="M230 48 L212 70 L248 70Z" fill="#fff"/><path d="M220 140 L290 76 L370 140Z" fill="#58a878"/>`,
+   `${[[200,60],[236,36],[276,70],[312,46]].map(([x,y])=>`<rect x="${x}" y="${y}" width="32" height="${150-y}" rx="3" fill="#fff6ee"/>${[0,1,2].map(i=>`<rect x="${x+8}" y="${y+10+i*22}" width="16" height="10" rx="2" fill="#ffc93c"/>`).join("")}`).join("")}`,
+   `${cloud(40,40)}<g transform="translate(250,52) rotate(-14)"><ellipse rx="52" ry="12" fill="#fff"/><path d="M-6 0 L-24 -30 L-12 -30 L14 0Z M-6 2 L-20 28 L-8 28 L12 2Z" fill="#2cc39a"/></g><path d="M300 100 c-10 -12 -26 0 -14 14 l14 14 l14 -14 c12 -14 -4 -26 -14 -14Z" fill="#ff6f86"/>`];
+  return P[u];
+}
+function scene(day){
+  const u=Math.floor((day-1)/10),lines=DAYS[day-1].slice(1);
+  const who=[...new Set(lines.map(l=>l.split("|")[0]))].slice(0,3);
+  if(!who.includes("M"))who.unshift("M");
+  const xs=who.length==1?[110]:who.length==2?[80,170]:[60,140,215];
+  return `<svg class="scene" viewBox="0 0 360 200" role="img" aria-label="Day ${day} 장면"><rect width="360" height="200" fill="${SKY[u]}"/>${prop(u)}<rect y="150" width="360" height="50" fill="${GND[u]}"/>${who.slice(0,3).map((w,i)=>chr(w,xs[i],108,.95,i>0)).join("")}</svg>`;
+}
+
+/* ---------- 100일 이야기 ---------- */
+const UNITS=["출발! 하늘 위로","도착! 새집 구하기","카페 & 맛집","길 찾기 & 교통","쇼핑 타임","새 친구 사귀기","문제 해결하기","관광 & 여행","뉴욕 일상생활","작별 & 귀국"];
+const DAYS=[
+["공항 체크인","S|Good morning! Where are you flying today?|좋은 아침이에요! 오늘 어디로 가세요?","M|To New York. Here's my passport.|뉴욕이요. 여기 제 여권이요.","S|Would you like a window or an aisle seat?|창가 좌석과 통로 좌석 중 어떤 걸 원하세요?","M|A window seat, please.|창가 자리로 주세요.","S|Do you have any bags to check?|부치실 짐이 있나요?","M|Just one. Can I bring this on board?|하나요. 이건 기내에 가지고 타도 되나요?"],
+["보안 검색대","S|Please put your bag on the belt.|가방을 벨트 위에 올려 주세요.","M|Do I need to take off my shoes?|신발을 벗어야 하나요?","S|No, but please take out your laptop.|아니요, 하지만 노트북은 꺼내 주세요.","M|Okay. Is this water okay?|네. 이 물은 괜찮나요?","S|Sorry, no liquids over 100 milliliters.|죄송하지만 100밀리 넘는 액체는 안 돼요.","M|Oh, I'll just drink it now!|아, 그럼 지금 마실게요!"],
+["게이트에서","M|Excuse me, is this gate twelve?|실례지만 여기가 12번 게이트인가요?","P|Yes, but the flight is delayed.|네, 그런데 비행기가 지연됐어요.","M|Oh no. How long is the delay?|이런. 얼마나 지연되나요?","P|About one hour.|한 시간 정도요.","M|Is there a café nearby?|근처에 카페가 있나요?","P|Yes, right over there.|네, 바로 저기요."],
+["내 자리에 누가?","M|Excuse me, I think you're in my seat.|실례지만 제 자리에 앉으신 것 같아요.","P|Oh, really? Let me check.|아, 정말요? 확인해 볼게요.","P|You're right. I'm so sorry!|맞네요. 정말 죄송해요!","M|No problem.|괜찮아요.","M|Could you help me with my bag?|가방 올리는 것 좀 도와주실래요?","P|Sure. Wow, it's a bit heavy!|물론이죠. 와, 좀 무겁네요!"],
+["기내식 시간","S|Chicken or beef?|치킨이요, 소고기요?","M|Chicken, please.|치킨 주세요.","S|Anything to drink?|마실 건요?","M|Can I have some orange juice?|오렌지 주스 주실 수 있나요?","S|Here you go.|여기 있습니다.","M|Thank you. Could I get a blanket, too?|감사해요. 담요도 하나 받을 수 있을까요?"],
+["옆자리의 곰","L|Is this your first time in New York?|뉴욕은 처음이세요?","M|Yes! I'm so excited.|네! 너무 설레요.","L|I'm Leo. I live there.|저는 레오예요. 거기 살아요.","M|Nice to meet you. I'm Mina.|만나서 반가워요. 저는 미나예요.","L|What are you going to do there?|거기서 뭐 하실 거예요?","M|I'm staying for 100 days to learn English!|영어 배우러 100일 동안 지낼 거예요!"],
+["입국 심사","S|What's the purpose of your visit?|방문 목적이 뭔가요?","M|Sightseeing and studying English.|관광이랑 영어 공부요.","S|How long will you stay?|얼마나 머무실 건가요?","M|About three months.|세 달 정도요.","S|Where are you staying?|어디서 지내세요?","M|At a hotel in Brooklyn.|브루클린에 있는 호텔이요."],
+["내 가방 어디 갔지?","M|Excuse me, where is the baggage claim?|실례지만 수하물 찾는 곳이 어디예요?","P|Go downstairs and turn left.|아래층으로 가서 왼쪽으로 도세요.","M|My bag isn't here.|제 가방이 안 보여요.","P|What does it look like?|어떻게 생겼어요?","M|It's a small pink suitcase.|작은 분홍색 캐리어예요.","P|Oh, is this it?|아, 이거예요?","M|Yes! Thank you so much.|네! 정말 감사해요."],
+["환전 & 유심","M|I'd like to exchange some money.|환전을 좀 하고 싶어요.","S|Sure. How much?|네. 얼마나요?","M|Three hundred dollars' worth, please.|300달러어치 해 주세요.","M|Also, where can I buy a SIM card?|그리고 유심 카드는 어디서 살 수 있어요?","S|There's a shop next to exit B.|B 출구 옆에 가게가 있어요.","M|Great, thanks!|좋아요, 감사해요!"],
+["택시 타기","M|Hi, can you take me to this address?|안녕하세요, 이 주소로 가 주실 수 있나요?","S|Sure. Hop in.|그럼요. 타세요.","M|How long does it take?|얼마나 걸려요?","S|About forty minutes with traffic.|차 막히면 40분 정도요.","M|Can I pay by card?|카드로 계산해도 되나요?","S|Of course.|물론이죠."],
+["호텔 체크인","M|Hi, I have a reservation under Mina Kim.|안녕하세요, 김미나 이름으로 예약했어요.","C|Welcome! Can I see your ID?|환영해요! 신분증 볼 수 있을까요?","M|Here you go.|여기요.","C|You're in room 507.|507호입니다.","M|What time is breakfast?|아침 식사는 몇 시예요?","C|From seven to ten a.m.|오전 7시부터 10시까지요."],
+["방에 문제가 있어요","M|Hi, this is room 507.|안녕하세요, 507호인데요.","C|How can I help you?|무엇을 도와드릴까요?","M|The air conditioner isn't working.|에어컨이 작동을 안 해요.","C|I'm sorry. I'll send someone up.|죄송해요. 사람을 올려 보낼게요.","M|Also, could I get more towels?|그리고 수건 좀 더 받을 수 있을까요?","C|Of course.|물론이죠."],
+["와이파이 연결","M|What's the Wi-Fi password?|와이파이 비밀번호가 뭐예요?","C|It's on the card by your bed.|침대 옆 카드에 적혀 있어요.","M|It's not connecting.|연결이 안 돼요.","C|Try restarting your phone.|휴대폰을 재시작해 보세요.","M|Oh, it works now!|아, 이제 돼요!","C|Great!|잘됐네요!"],
+["근처 맛집 추천","M|Is there a good place to eat around here?|이 근처에 맛있는 데 있어요?","C|There's a great pizza place on the corner.|모퉁이에 정말 맛있는 피자집이 있어요.","M|Is it expensive?|비싸요?","C|Not at all. It's pretty cheap.|전혀요. 꽤 싸요.","M|Is it open late?|늦게까지 열어요?","C|Until midnight.|자정까지요."],
+["레오와 다시 만남","L|Mina! Over here!|미나! 여기야!","M|Leo! Thanks for coming.|레오! 와 줘서 고마워.","L|How's your hotel?|호텔은 어때?","M|It's nice, but a little small.|좋은데 좀 작아.","L|Want to grab lunch?|점심 먹을래?","M|Sure, I'm starving!|좋아, 배고파 죽겠어!"],
+["집 구하기","L|Are you looking for an apartment?|아파트 구하는 중이야?","M|Yes, something cheap near the subway.|응, 지하철 근처에 싼 곳으로.","L|My friend has a room for rent.|내 친구가 방을 하나 세놓고 있어.","M|Really? How much is it?|정말? 얼마야?","L|Nine hundred dollars a month.|한 달에 900달러.","M|Can I see it this weekend?|이번 주말에 볼 수 있을까?"],
+["집 보러 가기","P|This is the living room.|여기가 거실이에요.","M|It's so bright! Is the kitchen shared?|정말 밝네요! 부엌은 같이 써요?","P|Yes, we share it.|네, 같이 써요.","M|Are utilities included?|공과금 포함이에요?","P|Yes, everything's included.|네, 다 포함이에요.","M|I'll take it!|여기로 할게요!"],
+["이사하는 날","L|Need a hand with your boxes?|상자 옮기는 거 도와줄까?","M|That would be great.|그럼 너무 좋지.","L|Wow, this one is heavy!|와, 이거 무겁다!","M|Sorry, it's full of books.|미안, 책이 가득 들었어.","L|Where should I put it?|어디에 둘까?","M|Just put it by the window.|그냥 창가에 둬."],
+["새 룸메이트 핍","P|Hi, I'm Pip, your roommate.|안녕, 난 네 룸메이트 핍이야.","M|Nice to meet you, Pip!|만나서 반가워, 핍!","P|I usually get up early. Is that okay?|난 보통 일찍 일어나. 괜찮아?","M|No problem. I'm a morning person, too.|괜찮아. 나도 아침형 인간이야.","P|Let's take turns cleaning the kitchen.|부엌 청소는 번갈아 하자.","M|Sounds good.|좋아."],
+["첫 장보기","M|Excuse me, where can I find eggs?|실례지만 달걀은 어디 있어요?","S|Aisle five, next to the milk.|5번 통로, 우유 옆이요.","M|Do you have a bag?|봉투 있어요?","S|Bags are ten cents each.|봉투는 하나에 10센트예요.","M|I'll take one, please.|하나 주세요.","S|Your total is twenty-three fifty.|총 23달러 50센트입니다."],
+["커피 주문","C|Hi! What can I get for you?|안녕하세요! 뭐 드릴까요?","M|Can I get an iced latte?|아이스 라떼 주실래요?","C|What size?|어떤 사이즈요?","M|Medium, please.|미디움이요.","C|For here or to go?|드시고 가세요, 가져가세요?","M|To go, please.|가져갈게요."],
+["나만의 주문","M|Can I get it with oat milk?|귀리 우유로 바꿀 수 있나요?","C|Sure, that's fifty cents extra.|네, 50센트 추가예요.","M|And less ice, please.|그리고 얼음 적게 주세요.","C|Got it. Anything else?|알겠어요. 더 필요한 건요?","M|A blueberry muffin, too.|블루베리 머핀도요.","C|Can I get your name?|성함이 어떻게 되세요?","M|It's Mina.|미나예요."],
+["음료가 잘못 나왔어요","M|Excuse me, I think this is wrong.|실례지만 이거 잘못 나온 것 같아요.","C|Oh, what did you order?|아, 뭐 주문하셨어요?","M|I ordered a hot latte, not iced.|아이스 말고 따뜻한 라떼 시켰어요.","C|I'm so sorry. I'll make a new one.|정말 죄송해요. 새로 만들어 드릴게요.","M|Thank you.|감사해요.","C|Here's a cookie, on the house!|이 쿠키는 서비스예요!"],
+["식당 예약","M|Hi, I'd like to make a reservation.|안녕하세요, 예약하고 싶어요.","S|For how many people?|몇 분이세요?","M|Two, at seven tonight.|두 명이요, 오늘 저녁 7시에요.","S|Sorry, we're full at seven. How about eight?|죄송해요, 7시는 꽉 찼어요. 8시는 어떠세요?","M|Eight is fine.|8시도 괜찮아요.","S|Can I have your name?|성함 알려 주시겠어요?"],
+["메뉴 고르기","S|Are you ready to order?|주문하시겠어요?","M|What do you recommend?|뭘 추천하세요?","S|The pasta is really popular.|파스타가 정말 인기 많아요.","M|I'll have that.|그걸로 할게요.","L|And I'll have the steak, medium rare.|저는 스테이크요, 미디움 레어로요.","S|Great choice.|좋은 선택이에요."],
+["알레르기가 있어요","M|Does this have nuts in it?|이거 견과류 들어가요?","S|Yes, the sauce has peanuts.|네, 소스에 땅콩이 들어가요.","M|I'm allergic to nuts.|저 견과류 알레르기가 있어요.","S|We can make it without the sauce.|소스 빼고 만들어 드릴 수 있어요.","M|That would be perfect.|그럼 딱 좋겠어요.","S|No problem.|문제없어요."],
+["계산 & 팁","M|Can we get the check, please?|계산서 좀 주시겠어요?","S|Sure. Together or separate?|네. 같이 계산하세요, 따로 하세요?","L|Separate, please.|따로 해 주세요.","M|How much should I tip?|팁은 얼마나 줘야 해?","L|Usually fifteen to twenty percent.|보통 15에서 20퍼센트.","M|Got it. Thanks, Leo.|알겠어. 고마워, 레오."],
+["남은 음식 포장","S|How was everything?|음식은 어떠셨어요?","M|It was delicious, but I'm full.|맛있었는데 배불러요.","M|Can I get a box for this?|이거 포장 용기 받을 수 있을까요?","S|Of course.|물론이죠.","M|Can I also order a dessert to go?|디저트도 포장으로 주문할 수 있나요?","S|Sure. The cheesecake is great.|네. 치즈케이크가 맛있어요."],
+["길거리 핫도그","M|One hot dog, please.|핫도그 하나 주세요.","S|What do you want on it?|뭘 올려 드릴까요?","M|Everything, please!|다 올려 주세요!","S|That's five dollars.|5달러예요.","M|Oops, it's dripping!|앗, 흘러내려요!","L|Ha ha, that's New York style!|하하, 그게 뉴욕 스타일이야!"],
+["집에서 요리하기","P|What are you making?|뭐 만들어?","M|Kimchi fried rice!|김치볶음밥!","P|It smells amazing.|냄새 끝내준다.","M|Want to try some?|좀 먹어 볼래?","P|Yes, please. Wow, it's spicy!|응, 줘. 와, 맵다!","M|Is it too spicy?|너무 매워?","P|No, it's perfect!|아니, 완벽해!"],
+["지하철 타기","M|How do I pay for the subway?|지하철 요금은 어떻게 내요?","S|You can just tap your phone.|휴대폰을 그냥 대면 돼요.","M|Really? That's easy.|정말요? 쉽네요.","S|Yeah, it's under three dollars a ride.|네, 한 번 타는 데 3달러 안 돼요.","M|Which train goes to Times Square?|어떤 열차가 타임스스퀘어에 가요?","S|Take the N or the Q.|N이나 Q 열차를 타세요."],
+["길 묻기","M|Excuse me, how do I get to Central Park?|실례지만 센트럴 파크에 어떻게 가요?","S|Go straight for two blocks.|두 블록 직진하세요.","S|Then turn right at the bank.|그리고 은행에서 오른쪽으로 도세요.","M|Is it far?|멀어요?","S|No, it's about a ten-minute walk.|아니요, 걸어서 10분 정도예요.","M|Thanks a lot!|정말 고마워요!"],
+["길을 잃었어요","M|Leo, I think I'm lost.|레오, 나 길 잃은 것 같아.","L|Where are you now?|지금 어디야?","M|I'm in front of a big bookstore.|큰 서점 앞이야.","L|Can you see a street sign?|도로 표지판 보여?","M|It says Fifth Avenue.|5번가라고 써 있어.","L|Stay there. I'll come get you.|거기 있어. 데리러 갈게."],
+["버스 타기","M|Does this bus go to the museum?|이 버스 박물관 가요?","S|Yes, it does.|네, 가요.","M|Could you tell me when to get off?|언제 내리는지 알려 주실 수 있나요?","S|Sure, it's the fifth stop.|그럼요, 다섯 번째 정류장이에요.","M|Thank you.|감사합니다.","S|This is your stop!|여기서 내리세요!"],
+["환승하기","M|Excuse me, where do I transfer to the 7 train?|실례지만 7호선은 어디서 갈아타요?","P|Follow the purple signs.|보라색 표지판을 따라가세요.","M|Is it on this level?|이 층에 있어요?","P|No, go up the stairs.|아니요, 계단으로 올라가세요.","M|Thanks! I almost missed it.|감사해요! 놓칠 뻔했어요.","P|Good luck!|잘 가요!"],
+["지하철이 멈췄다","S|Attention, passengers. This train is delayed.|승객 여러분께 알립니다. 열차가 지연되고 있습니다.","M|Excuse me, what did they say?|실례지만 방금 뭐라고 했어요?","P|The train is delayed because of a signal problem.|신호 문제로 열차가 늦어진대요.","M|How long will it take?|얼마나 걸릴까요?","P|Maybe ten minutes.|아마 10분 정도요.","M|Oh no, I'll be late.|이런, 늦겠다."],
+["자전거 빌리기","M|How do I rent a bike?|자전거는 어떻게 빌려?","L|Just scan the code with the app.|앱으로 코드만 스캔하면 돼.","M|How much is it?|얼마야?","L|About four dollars for thirty minutes.|30분에 4달러 정도.","M|Where do I return it?|어디에 반납해?","L|At any station.|아무 정류소나 괜찮아."],
+["차량 호출 앱","S|Are you Mina?|미나 씨 맞으세요?","M|Yes, that's me.|네, 저예요.","S|Going to the Brooklyn Bridge?|브루클린 브리지 가시죠?","M|Yes. Could you turn up the AC?|네. 에어컨 좀 세게 해 주실래요?","S|Sure.|그럼요.","M|You can drop me off here. Thanks!|여기서 내려 주세요. 감사해요!"],
+["기차표 사기","M|One round-trip ticket to Boston, please.|보스턴 왕복표 한 장 주세요.","S|For today?|오늘 거요?","M|Yes, the next train.|네, 다음 기차요.","S|It leaves at ten fifteen from track eight.|10시 15분에 8번 승강장에서 출발해요.","M|Is there Wi-Fi on the train?|기차에 와이파이 있어요?","S|Yes, it's free.|네, 무료예요."],
+["기차 안에서","P|Is this seat taken?|이 자리 주인 있어요?","M|No, go ahead.|아니요, 앉으세요.","P|Are you going to Boston, too?|보스턴 가세요?","M|Yes, it's my first time.|네, 처음 가요.","P|You should try the clam chowder!|클램 차우더 꼭 드셔 보세요!","M|I'll remember that.|기억할게요."],
+["옷 가게에서","S|Can I help you find anything?|찾으시는 거 도와드릴까요?","M|I'm just looking, thanks.|그냥 둘러보는 중이에요, 감사해요.","M|Actually, do you have this in a small?|아, 이거 스몰 사이즈 있어요?","S|Let me check in the back.|창고에서 확인해 볼게요.","S|Here you are.|여기 있어요.","M|Where's the fitting room?|탈의실은 어디예요?"],
+["탈의실","L|How does it look?|어때?","M|It's a little too big.|조금 너무 커.","S|Do you want to try a smaller size?|더 작은 사이즈 입어 보실래요?","M|Yes, please.|네, 주세요.","M|This one fits perfectly!|이건 딱 맞아요!","L|It looks great on you.|너한테 진짜 잘 어울려."],
+["세일 가격","M|How much is this jacket?|이 재킷 얼마예요?","S|It's eighty dollars, but it's thirty percent off today.|80달러인데 오늘 30퍼센트 할인이에요.","M|So it's fifty-six dollars?|그럼 56달러예요?","S|That's right, plus tax.|맞아요, 세금은 별도고요.","M|Great, I'll take it.|좋아요, 살게요.","S|Cash or card?|현금이세요, 카드세요?"],
+["환불하기","M|I'd like to return this.|이거 반품하고 싶어요.","S|What's wrong with it?|뭐가 문제인가요?","M|It has a hole here.|여기 구멍이 났어요.","S|Do you have the receipt?|영수증 있으세요?","M|Yes, here it is.|네, 여기요.","S|I'll give you a full refund.|전액 환불해 드릴게요."],
+["다른 색으로 교환","M|Can I exchange this for a different color?|이거 다른 색으로 교환할 수 있어요?","S|Sure. Which color do you want?|그럼요. 어떤 색 원하세요?","M|Do you have it in blue?|파란색 있어요?","S|Yes, here's one.|네, 여기 있어요.","M|Perfect. Do I need to pay extra?|좋아요. 추가로 내야 해요?","S|No, it's the same price.|아니요, 같은 가격이에요."],
+["엄마 선물 고르기","M|I'm looking for a gift for my mom.|엄마 선물을 찾고 있어요.","S|How about this mug?|이 머그컵 어떠세요?","M|It's cute! Can you gift-wrap it?|귀엽다! 선물 포장 돼요?","S|Sure, it's free.|네, 무료예요.","M|Wonderful.|너무 좋아요.","S|She'll love it.|어머님이 좋아하실 거예요."],
+["벼룩시장 흥정","M|How much is this lamp?|이 램프 얼마예요?","S|Twenty dollars.|20달러요.","M|Could you give me a discount?|좀 깎아 주실 수 있어요?","S|Hmm, how about fifteen?|음, 15달러 어때요?","M|Deal!|좋아요!","S|Enjoy it!|잘 쓰세요!"],
+["택배가 왔어요","P|Mina, a package came for you.|미나, 너한테 택배 왔어.","M|Oh, it's my new shoes!|아, 새 신발이다!","M|Oh no, they're the wrong size.|이런, 사이즈가 틀렸어.","P|You can send them back for free.|무료로 반품할 수 있어.","M|How do I do that?|어떻게 해?","P|Just print the return label.|반품 라벨만 출력하면 돼."],
+["충전기가 고장 났어요","M|My phone charger is broken.|휴대폰 충전기가 고장 났어요.","S|What kind of phone do you have?|어떤 휴대폰 쓰세요?","M|This one.|이거요.","S|This cable will work.|이 케이블이면 돼요.","M|Does it come with a warranty?|보증 기간이 있나요?","S|Yes, one year.|네, 1년이요."],
+["쇼핑 대성공?","L|Did you buy everything?|다 샀어?","M|I think I bought too much!|너무 많이 산 것 같아!","L|Ha ha, how much did you spend?|하하, 얼마 썼어?","M|Don't ask.|묻지 마.","L|Let's get coffee. My treat.|커피 마시자. 내가 살게.","M|You're the best.|넌 최고야."],
+["자기소개","P|Where are you from?|어디서 왔어요?","M|I'm from Seoul, Korea.|한국 서울에서 왔어요.","P|Cool! What do you do?|멋지다! 무슨 일 해요?","M|I'm a graphic designer.|그래픽 디자이너예요.","P|How long have you been here?|여기 온 지 얼마나 됐어요?","M|About two months.|두 달쯤이요."],
+["취미 이야기","L|What do you do in your free time?|시간 날 때 뭐 해?","M|I like hiking and watching movies.|등산이랑 영화 보는 거 좋아해.","L|Me too! What kind of movies?|나도! 어떤 영화?","M|Mostly comedies.|주로 코미디.","L|Want to see one this weekend?|이번 주말에 하나 볼래?","M|I'd love to!|좋아!"],
+["약속 잡기","L|Are you free on Saturday?|토요일에 시간 돼?","M|In the afternoon, yes.|오후엔 돼.","L|How about three o'clock?|3시 어때?","M|Sounds good. Where should we meet?|좋아. 어디서 만날까?","L|Let's meet at the station.|역에서 만나자.","M|See you then!|그때 봐!"],
+["약속 시간 바꾸기","M|Hey Leo, something came up.|레오, 일이 좀 생겼어.","L|Oh, is everything okay?|아, 괜찮아?","M|Yes, but can we meet at four instead?|응, 근데 4시에 만나도 될까?","L|No problem.|문제없어.","M|Sorry for the change.|바꿔서 미안해.","L|Don't worry about it.|걱정 마."],
+["영화관","M|Two tickets for the four thirty show, please.|4시 30분 영화 두 장 주세요.","S|Where would you like to sit?|어디에 앉고 싶으세요?","M|In the middle, please.|가운데로 주세요.","L|Do you want popcorn?|팝콘 먹을래?","M|Sure, let's share a large one.|응, 큰 거 하나 나눠 먹자.","L|Good idea.|좋은 생각이야."],
+["영화 수다","L|So, what did you think?|그래서, 어땠어?","M|It was so funny!|너무 웃겼어!","L|What was your favorite part?|제일 좋았던 장면은?","M|When the dog stole the cake!|강아지가 케이크 훔쳐 갈 때!","L|Ha ha, me too.|하하, 나도.","M|I'd watch it again.|또 보고 싶어."],
+["생일파티 초대","P|I'm having a birthday party on Friday.|금요일에 생일파티 해.","P|Can you come?|올 수 있어?","M|Of course! What should I bring?|당연하지! 뭐 가져갈까?","P|Just bring yourself.|그냥 몸만 와.","M|What time does it start?|몇 시에 시작해?","P|Around seven.|7시쯤."],
+["파티에서 첫인사","C|Hi, I don't think we've met.|안녕, 우리 처음 보는 것 같은데.","M|I'm Mina, Pip's roommate.|나는 미나, 핍의 룸메이트야.","C|I'm Coco. How do you know Pip?|난 코코야. 핍이랑 어떻게 알아?","M|We live together.|같이 살아.","C|Oh, right! Pip talks about you a lot.|아, 맞다! 핍이 네 얘기 많이 해.","M|Good things, I hope!|좋은 얘기였으면 좋겠다!"],
+["칭찬하기","C|I love your bag! Where did you get it?|가방 너무 예쁘다! 어디서 샀어?","M|Thanks! I got it at a flea market.|고마워! 벼룩시장에서 샀어.","C|It's so unique.|진짜 독특하다.","M|Your earrings are pretty, too.|네 귀걸이도 예뻐.","C|Aw, thank you!|어머, 고마워!","M|Let's go shopping together sometime.|언제 같이 쇼핑 가자."],
+["연락처 교환","C|Let's keep in touch.|우리 연락하고 지내자.","M|Sure! What's your Instagram?|좋아! 인스타 뭐야?","C|It's coco underscore cat.|coco_cat이야.","M|I just followed you.|방금 팔로우했어.","C|Got it! I'll follow you back.|확인! 나도 맞팔할게.","M|Text me anytime.|언제든 문자해."],
+["몸이 안 좋아요","M|I don't feel well today.|오늘 몸이 안 좋아.","P|What's wrong?|어디가 안 좋아?","M|I have a headache and a sore throat.|머리 아프고 목도 아파.","P|Maybe you caught a cold.|감기 걸렸나 보다.","M|I think so.|그런 것 같아.","P|Get some rest. I'll make you tea.|좀 쉬어. 차 끓여 줄게."],
+["약국에서","M|I need something for a cold.|감기약이 필요해요.","S|Do you have a fever?|열 있으세요?","M|A little.|조금요.","S|Take this twice a day after meals.|이거 하루 두 번 식후에 드세요.","M|Does it make me sleepy?|졸리게 하나요?","S|Yes, a little.|네, 조금요."],
+["병원 접수","M|I'd like to see a doctor.|진료를 받고 싶어요.","S|Do you have an appointment?|예약하셨어요?","M|No, it's my first time.|아니요, 처음 왔어요.","S|Please fill out this form.|이 양식을 작성해 주세요.","M|How long is the wait?|얼마나 기다려야 해요?","S|About twenty minutes.|20분 정도요."],
+["진료실에서","S|What brings you in today?|오늘 어디가 불편해서 오셨어요?","M|My stomach hurts.|배가 아파요.","S|When did it start?|언제부터 그랬어요?","M|Since last night.|어젯밤부터요.","S|Did you eat anything unusual?|평소와 다른 걸 드셨나요?","M|I had a lot of spicy food.|매운 음식을 많이 먹었어요."],
+["지갑을 잃어버렸어요","M|Excuse me, I lost my wallet.|실례지만 지갑을 잃어버렸어요.","S|Where did you last see it?|마지막으로 어디서 봤어요?","M|Maybe on the bus.|아마 버스에서요.","S|What color is it?|무슨 색이에요?","M|It's brown with a bunny on it.|토끼 그림 있는 갈색이에요.","S|Let me check the lost and found.|분실물 센터 확인해 볼게요."],
+["휴대폰 어디 갔지?","L|What's wrong, Mina?|무슨 일이야, 미나?","M|I can't find my phone!|휴대폰을 못 찾겠어!","L|Let me call it.|내가 전화 걸어 볼게.","M|I hear it! It's in your car.|소리 들려! 네 차 안에 있어.","L|Phew!|휴!","M|That was close.|큰일 날 뻔했다."],
+["문이 잠겼어요","M|Pip, I locked myself out!|핍, 나 문 잠겨서 못 들어가!","P|Oh no. Where are you?|이런. 어디야?","M|In front of our door.|우리 집 문 앞.","P|I'll be home in thirty minutes.|30분 후에 집에 갈게.","M|I'll wait at the café downstairs.|아래층 카페에서 기다릴게.","P|Okay, see you soon.|알겠어, 이따 봐."],
+["세탁기가 고장 났어요","M|Hi, the washing machine is broken.|안녕하세요, 세탁기가 고장 났어요.","S|What's the problem?|어떤 문제인가요?","M|It won't drain.|물이 안 빠져요.","S|I'll come and fix it tomorrow.|내일 가서 고쳐 드릴게요.","M|What time will you come?|몇 시에 오세요?","S|Between nine and eleven.|9시에서 11시 사이요."],
+["폭풍이 온대요","L|Did you hear? A big storm is coming.|들었어? 큰 폭풍이 온대.","M|Really? When?|정말? 언제?","L|Tonight. Stay inside.|오늘 밤. 밖에 나가지 마.","M|Should I buy water?|물 사 둬야 할까?","L|Yes, and some snacks.|응, 간식도.","M|Okay, thanks for the warning.|알겠어, 알려 줘서 고마워."],
+["다 나았어요!","M|I'm feeling much better now.|이제 훨씬 나아졌어.","P|I'm glad to hear that.|다행이다.","M|Thank you for taking care of me.|돌봐 줘서 고마워.","P|That's what friends are for.|친구 좋다는 게 뭐야.","M|Let me buy you dinner.|저녁 살게.","P|Deal!|좋아!"],
+["관광 안내소","M|Do you have a map of the city?|도시 지도 있나요?","S|Here you go. It's free.|여기요. 무료예요.","M|What should I see first?|뭐부터 보면 좋을까요?","S|The Statue of Liberty is a must.|자유의 여신상은 꼭 봐야죠.","M|How do I get there?|거기 어떻게 가요?","S|Take the ferry from Battery Park.|배터리 파크에서 페리를 타세요."],
+["박물관 입장","M|One adult ticket, please.|성인 한 장 주세요.","S|That's thirty dollars.|30달러입니다.","M|Do you have a student discount?|학생 할인 있어요?","S|Yes, with a student ID.|네, 학생증 있으면요.","M|Here's my ID.|여기 학생증이요.","S|That'll be eighteen dollars.|18달러입니다."],
+["사진 찍어 주세요","M|Excuse me, could you take a picture of us?|실례지만 사진 좀 찍어 주실래요?","P|Sure! Say cheese!|그럼요! 치즈!","M|Could you take one more?|한 장만 더 찍어 주실래요?","P|Of course.|물론이죠.","M|Thank you so much!|정말 감사해요!","P|You look great.|잘 나왔어요."],
+["가이드 투어","S|Welcome to the tour! Please stay together.|투어에 오신 걸 환영해요! 함께 다녀 주세요.","M|Excuse me, how long is the tour?|실례지만 투어는 얼마나 걸려요?","S|About two hours.|두 시간 정도요.","M|Can we take photos inside?|안에서 사진 찍어도 돼요?","S|Yes, but no flash, please.|네, 하지만 플래시는 꺼 주세요.","M|Okay, got it.|네, 알겠어요."],
+["뮤지컬 티켓","M|Are there any tickets left for tonight?|오늘 밤 표 남았어요?","S|Only a few in the balcony.|발코니석 몇 장만 있어요.","M|How much are they?|얼마예요?","S|Sixty-five dollars each.|한 장에 65달러요.","M|I'll take two.|두 장 주세요.","L|I can't wait!|너무 기대돼!"],
+["내일 날씨는?","L|What's the weather like tomorrow?|내일 날씨 어때?","M|It's going to rain all day.|하루 종일 비 온대.","L|Then let's go to the aquarium.|그럼 수족관 가자.","M|Good idea.|좋은 생각이야.","L|I'll pick you up at ten.|10시에 데리러 갈게.","M|Don't forget your umbrella!|우산 잊지 마!"],
+["렌터카 빌리기","M|I'd like to rent a car for two days.|이틀 동안 차를 빌리고 싶어요.","S|Can I see your driver's license?|운전면허증 볼 수 있을까요?","M|Here's my international license.|여기 국제 면허증이요.","S|Do you want insurance?|보험 드실래요?","M|Yes, full coverage, please.|네, 완전 보장으로 해 주세요.","S|Here are the keys.|여기 열쇠요."],
+["주유소 & 간식","L|We need gas.|기름 넣어야 해.","M|There's a gas station ahead.|앞에 주유소 있다.","M|How do I pay?|어떻게 계산해?","L|Pay inside first, then pump.|안에서 먼저 계산하고 넣어.","M|Can I get some snacks, too?|간식도 사도 돼?","L|Of course. Road trip snacks!|당연하지. 여행엔 간식!"],
+["국립공원 산책","S|Welcome to the park!|공원에 오신 걸 환영해요!","M|Which trail is the easiest?|어느 길이 제일 쉬워요?","S|The lake trail. It's two miles.|호수 길이요. 2마일이에요.","M|Can we see any animals?|동물도 볼 수 있어요?","S|Maybe deer, if you're lucky.|운 좋으면 사슴이요.","M|Yay!|야호!"],
+["여행 마무리","L|That was an amazing trip.|정말 멋진 여행이었어.","M|The view from the top was my favorite.|정상에서 본 경치가 제일 좋았어.","L|Mine too.|나도.","M|I took so many pictures.|사진 엄청 많이 찍었어.","L|Send me some later.|나중에 몇 장 보내 줘.","M|I will!|그럴게!"],
+["은행 계좌 만들기","M|I'd like to open a bank account.|은행 계좌를 만들고 싶어요.","S|Do you have your passport?|여권 있으세요?","M|Yes, here it is.|네, 여기요.","S|Would you like a debit card?|체크카드도 만드시겠어요?","M|Yes, please.|네, 주세요.","S|It'll arrive in a week.|일주일 후에 도착해요."],
+["헬스장 등록","M|How much is a membership?|회원권 얼마예요?","S|Forty dollars a month.|한 달에 40달러요.","M|Is there a free trial?|무료 체험 있어요?","S|Yes, you can try it for a week.|네, 일주일 체험할 수 있어요.","M|Great, I'll start today.|좋아요, 오늘부터 할게요.","S|Here's your pass.|출입증 여기 있어요."],
+["미용실","S|What would you like today?|오늘 어떻게 해 드릴까요?","M|Just a trim, please.|다듬기만 해 주세요.","S|How much should I cut?|얼마나 자를까요?","M|About two inches.|5센티 정도요.","S|Do you want bangs?|앞머리도 내 드릴까요?","M|No, thanks.|아니요, 괜찮아요."],
+["우체국에서","M|I'd like to send this to Korea.|이거 한국으로 보내고 싶어요.","S|Regular or express?|일반이요, 빠른 우편이요?","M|How long does regular take?|일반은 얼마나 걸려요?","S|About two weeks.|2주 정도요.","M|Express, please. It's a birthday gift.|빠른 우편으로 해 주세요. 생일 선물이에요.","S|That's forty-five dollars.|45달러입니다."],
+["세탁소","M|Can you dry-clean this coat?|이 코트 드라이클리닝 되나요?","S|Sure. It'll be ready on Thursday.|네. 목요일에 찾으시면 돼요.","M|Can you remove this stain?|이 얼룩도 지울 수 있어요?","S|We'll try our best.|최선을 다해 볼게요.","M|How much is it?|얼마예요?","S|Fifteen dollars.|15달러요."],
+["새 이웃","P|Hi, I'm your new neighbor.|안녕하세요, 새로 이사 온 이웃이에요.","M|Welcome! I'm Mina from 3B.|환영해요! 저는 3B호 미나예요.","P|Do you know a good pizza place?|맛있는 피자집 알아요?","M|The one on the corner is the best.|모퉁이에 있는 데가 최고예요.","P|Thanks for the tip!|알려 줘서 고마워요!","M|Let me know if you need anything.|필요한 거 있으면 말해요."],
+["알바 면접","S|Tell me about yourself.|자기소개 해 주세요.","M|I'm a designer from Korea.|한국에서 온 디자이너예요.","S|Why do you want this job?|이 일을 왜 하고 싶어요?","M|I love art and meeting people.|미술과 사람 만나는 걸 좋아해요.","S|When can you start?|언제부터 일할 수 있어요?","M|I can start next week.|다음 주부터 할 수 있어요."],
+["첫 출근","C|Welcome to your first day!|첫 출근 환영해!","M|Thanks. I'm a little nervous.|고마워. 좀 긴장돼.","C|Don't worry. You'll do great.|걱정 마. 잘할 거야.","M|What should I do first?|뭐부터 하면 돼?","C|Let's start with the cash register.|계산대부터 시작하자.","M|Got it.|알겠어."],
+["동료와 수다","C|How was your weekend?|주말 어땠어?","M|It was relaxing. I stayed home.|편했어. 집에 있었어.","C|Same here. I just watched TV.|나도. 그냥 TV 봤어.","M|Any plans for tonight?|오늘 밤 계획 있어?","C|Want to grab dinner after work?|퇴근하고 저녁 먹을래?","M|Sounds great!|좋아!"],
+["전화 메시지 남기기","M|Hello, may I speak to Leo?|여보세요, 레오랑 통화할 수 있을까요?","P|He's not here right now.|지금 여기 없어요.","M|Could you take a message?|메시지 좀 전해 주실래요?","P|Sure, go ahead.|네, 말씀하세요.","M|Please tell him Mina called.|미나가 전화했다고 전해 주세요.","P|I'll let him know.|전해 줄게요."],
+["귀국 항공권 예약","M|I need to book a flight to Seoul.|서울행 비행기를 예약해야 해요.","S|When would you like to leave?|언제 출발하고 싶으세요?","M|On the tenth of next month.|다음 달 10일이요.","S|One way or round trip?|편도요, 왕복이요?","M|One way, please.|편도로 해 주세요.","S|Okay, it's booked.|네, 예약됐어요."],
+["소식 전하기","M|Leo, I have something to tell you.|레오, 할 말이 있어.","L|What is it?|뭔데?","M|I'm going back to Korea soon.|나 곧 한국으로 돌아가.","L|Oh no, I'll miss you!|아, 보고 싶을 거야!","M|I'll miss you, too.|나도 보고 싶을 거야.","L|Let's make the most of it.|남은 시간 알차게 보내자."],
+["버킷리스트","L|What do you still want to do?|아직 하고 싶은 거 있어?","M|I want to see the city from the top.|꼭대기에서 도시를 보고 싶어.","L|Let's go to the Empire State Building.|엠파이어 스테이트 빌딩 가자.","M|Can we go at night?|밤에 가도 돼?","L|Sure. The lights are beautiful.|물론. 불빛이 정말 예뻐.","M|It's a plan!|그렇게 하자!"],
+["짐 싸기","P|Do you need help packing?|짐 싸는 거 도와줄까?","M|Yes, please. My suitcase won't close!|응, 부탁해. 캐리어가 안 닫혀!","P|Let's sit on it.|위에 앉아 보자.","M|Ha ha, it worked!|하하, 닫혔다!","P|Is it overweight?|무게 초과 아니야?","M|I hope not!|아니었으면 좋겠다!"],
+["방 빼기","M|I'm moving out on Friday.|금요일에 이사 나가요.","S|Please leave the keys on the table.|열쇠는 테이블 위에 두고 가세요.","M|Will I get my deposit back?|보증금 돌려받을 수 있나요?","S|Yes, if the room is clean.|네, 방이 깨끗하면요.","M|I'll clean it carefully.|꼼꼼히 청소할게요.","S|Thanks, Mina.|고마워요, 미나."],
+["깜짝 송별회","C|Surprise!|서프라이즈!","M|Oh my gosh! Is this for me?|세상에! 나를 위한 거야?","L|It's your goodbye party!|네 송별회야!","M|I can't believe it.|믿을 수가 없어.","C|We're going to miss you.|보고 싶을 거야.","M|You guys are the best.|너희 최고야."],
+["고마운 마음","M|Thank you for everything, Leo.|다 고마워, 레오.","L|You did great here.|여기서 정말 잘 해냈어.","M|My English got so much better.|영어가 엄청 늘었어.","L|I'm really proud of you.|정말 자랑스러워.","M|Come visit me in Seoul!|서울에 놀러 와!","L|I promise I will.|꼭 갈게, 약속해."],
+["공항 가는 택시","M|Can you take me to JFK Airport?|JFK 공항으로 가 주실래요?","S|Which terminal?|몇 터미널이요?","M|Terminal one, please.|1터미널이요.","S|You're leaving New York?|뉴욕 떠나세요?","M|Yes, after one hundred days.|네, 100일 만에요.","S|Hope you had a great time!|즐거운 시간 보냈길 바라요!"],
+["공항에서 작별","L|Do you have everything?|다 챙겼어?","M|Passport, ticket... yes!|여권, 티켓… 응!","L|Text me when you land.|도착하면 문자해.","M|I will.|그럴게.","L|Have a safe flight.|조심히 가.","M|Bye, Leo! See you again!|안녕, 레오! 또 보자!"],
+["서울 도착!","M|Leo! I just landed in Seoul.|레오! 나 방금 서울 도착했어.","L|Welcome home! How was the flight?|집에 온 거 환영해! 비행 어땠어?","M|Long, but I slept a lot.|길었는데 많이 잤어.","L|What's the first thing you'll do?|제일 먼저 뭐 할 거야?","M|Eat my mom's kimchi stew!|엄마가 해 준 김치찌개 먹기!","L|Ha ha, enjoy! Talk soon.|하하, 맛있게 먹어! 또 얘기하자."]
+];
+
+/* ---------- 저장 ---------- */
+let S={done:[],streak:0,last:"",rate:1,voice:""};
+try{Object.assign(S,JSON.parse(localStorage.getItem("mina100")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("mina100",JSON.stringify(S))}catch(e){}};
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>ymd(new Date());
+const nextDay=()=>{for(let i=1;i<=100;i++)if(S.done.indexOf(i)<0)return i;return 100};
+
+/* ---------- 미국 원어민 목소리 ---------- */
+const synth=window.speechSynthesis||null;
+// 아이폰에 들어 있는 장난감 목소리(Fred, Zarvox 등)는 로봇처럼 들려서 빼 버린다.
+const JUNK=/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley/i;
+const vScore=v=>(/Natural/i.test(v.name)?100:0)+(/Online/i.test(v.name)?50:0)+(/Enhanced|Premium|향상|고품질|프리미엄/i.test(v.name)?60:0)+(/Google/i.test(v.name)?40:0)+(/en-us-x-/i.test(v.name)?35:0)
+ +(/Samantha|Ava|Allison|Aria|Jenny|Guy|Emma|Andrew|Brian|Zoe|Evan|Nathan|Susan|Tom|Joelle|Noelle|Nicky|Ana|Michelle/i.test(v.name)?30:0)-(/David|Zira|Mark/i.test(v.name)?20:0);
+let voices=[],voice=null;
+function pickVoice(){
+  if(!synth)return;
+  try{const all=synth.getVoices().filter(v=>/^en[-_]US/i.test(v.lang)&&!JUNK.test(v.name));
+    voices=all.sort((a,b)=>vScore(b)-vScore(a));
+    voice=voices.find(v=>v.name===S.voice)||voices[0]||null;
+    const sel=document.getElementById("vs");if(sel&&sel.options.length!==voices.length)fillVoices(sel);
+  }catch(e){}
+}
+function fillVoices(sel){sel.innerHTML=voices.length?voices.map(v=>`<option value="${esc(v.name)}"${voice&&v.name===voice.name?" selected":""}>${esc(v.name.replace(/^(Microsoft|Google)\s*/,"").replace(/\s*\(.*?English.*?\)/,""))}</option>`).join(""):`<option>기본 미국 목소리</option>`}
+if(synth){pickVoice();try{synth.addEventListener?synth.addEventListener("voiceschanged",pickVoice):(synth.onvoiceschanged=pickVoice)}catch(e){}setTimeout(pickVoice,500);setTimeout(pickVoice,1500)}
+// 아이폰은 첫 소리를 손가락 터치 안에서 내야 해서, 처음 누를 때 소리 없는 문장으로 길을 열어 둔다.
+let unlocked=false;
+function unlock(){if(unlocked||!synth)return;unlocked=true;try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;u.lang="en-US";synth.speak(u)}catch(e){}}
+document.addEventListener("touchend",unlock,{passive:true});document.addEventListener("click",unlock);
+const KEEP=[];
+function speak(text,code,cb){
+  if(!synth){cb&&cb();return}
+  if(!voice)pickVoice();
+  let finished=false;const fin=()=>{if(finished)return;finished=true;cb&&cb()};
+  const go=()=>{try{const u=new SpeechSynthesisUtterance(text);u.lang="en-US";if(voice)u.voice=voice;
+    u.rate=(S.rate||1)*0.95;u.pitch=1;u.onend=fin;u.onerror=fin;
+    KEEP.push(u);if(KEEP.length>6)KEEP.shift();synth.speak(u);
+    setTimeout(()=>{if(synth.paused)try{synth.resume()}catch(e){}},300);
+  }catch(e){fin()}};
+  // 크롬·사파리는 멈춘 직후 바로 말하면 소리가 씹히는 경우가 있어 아주 잠깐 쉬었다가 말한다.
+  if(synth.speaking||synth.pending){try{synth.cancel()}catch(e){}setTimeout(go,150)}else go();
+}
+const stopSpeak=()=>{try{synth&&synth.cancel()}catch(e){}};
+const parse=l=>{const[w,en,ko]=l.split("|");return{w,en,ko}};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const PLAY=`<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>`;
+const app=document.getElementById("app");
+const UA=navigator.userAgent||"",IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),AND=/Android/i.test(UA);
+
+/* ---------- 홈 ---------- */
+function voiceTip(){
+  if(!synth)return `<p class="warn">이 브라우저에서는 영어 소리가 나오지 않아요. <b>${IOS?"사파리":"크롬"}</b>로 이 링크를 열어 주세요.</p>`;
+  if(voices.length&&voice&&vScore(voice)>=30)return "";
+  if(IOS)return `<p class="warn">더 자연스러운 미국 발음: <b>설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성 → 영어 → 미국</b>에서 <b>Ava</b>나 <b>Zoe</b>의 향상된 음질을 내려받은 뒤, 사파리를 다시 열어 주세요.</p>`;
+  if(AND)return `<p class="warn">더 자연스러운 미국 발음: <b>크롬</b>으로 열고, 목소리에서 <b>Google US English</b>를 골라 주세요.</p>`;
+  return `<p class="warn">더 자연스러운 미국 발음: <b>Edge</b>로 열면 Jenny·Aria·Guy 같은 원어민 목소리를 쓸 수 있어요.</p>`;
+}
+function home(){
+  stopSpeak();
+  const n=nextDay(),pct=S.done.length;
+  const cheer=pct==0?"미나랑 같이 뉴욕으로 떠나 볼까요?":pct>=100?"100일 완주! 정말 대단해요!":`벌써 ${pct}일 완료! 오늘도 10분만 함께해요.`;
+  app.innerHTML=`<div class="top"><h1>미나의 뉴욕 100일</h1><span class="pill">연속 ${S.streak}일</span></div>
+  ${voiceTip()}
+  <div class="hero">${scene(n)}<h2>Day ${n} · ${DAYS[n-1][0]}</h2><p>${cheer}<br>스토리 듣기 → 듣기 퀴즈 → 따라 말하기(발음 점수) · 약 10분</p>
+  <div class="bar" style="margin:0 4px 14px"><i style="width:${pct}%"></i></div>
+  <button class="big" id="go">${S.done.indexOf(n)>=0?"다시 복습하기":"오늘의 레슨 시작"}</button></div>
+  ${UNITS.map((u,ui)=>`<div class="unit"><h3>${ui+1}단원 · ${u}</h3><span>Day ${ui*10+1}–${ui*10+10}</span></div>
+  <div class="days">${Array.from({length:10},(_,i)=>{const d=ui*10+i+1,dn=S.done.indexOf(d)>=0,lk=d>n;
+   return `<button class="d ${dn?"done":d==n?"now":lk?"lock":""}" data-d="${d}" ${lk?"disabled aria-disabled=true":""} aria-label="Day ${d} ${DAYS[d-1][0]}">${d}</button>`}).join("")}</div>`).join("")}
+  <div class="voice"><label for="vs">미국 원어민 목소리</label><div class="vr"><select id="vs"></select><button class="ghost" id="vt">들어 보기</button></div>
+  <p class="note" style="text-align:left;margin-top:8px">미국 영어(en-US) 목소리만 보여요. 맨 위가 이 기기에서 가장 자연스러운 목소리예요.</p></div>
+  <p class="note">진도는 이 휴대폰(브라우저)에 저장돼요.</p><p class="ver">${VER}</p>`;
+  const sel=document.getElementById("vs");fillVoices(sel);
+  sel.onchange=()=>{S.voice=sel.value;save();voice=voices.find(v=>v.name===S.voice)||voice;speak("Hi, I'm Mina. Nice to meet you!","M")};
+  document.getElementById("vt").onclick=()=>speak("Hi, I'm Mina. Nice to meet you!","M");
+  document.getElementById("go").onclick=()=>lesson(n);
+  app.querySelectorAll(".d:not(.lock)").forEach(b=>b.onclick=()=>lesson(+b.dataset.d));
+  window.scrollTo(0,0);
+}
+
+/* ---------- 레슨 ---------- */
+let L={};
+function header(step){
+  return `<div class="top lt"><button class="back" id="bk" aria-label="홈으로">‹</button><h1>Day ${L.day} · ${DAYS[L.day-1][0]}</h1>
+  <button class="speed" id="sp">${S.rate==1?"보통 속도":"느리게"}</button></div><div class="steps">${[0,1,2].map(i=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div>`;
+}
+function bindHeader(re){
+  document.getElementById("bk").onclick=()=>{stopRec();home()};
+  document.getElementById("sp").onclick=()=>{S.rate=S.rate==1?.75:1;save();re()};
+}
+function lesson(day){L={day,lines:DAYS[day-1].slice(1).map(parse),shown:0,tab:"story"};story();window.scrollTo(0,0)}
+
+function story(){
+  const ls=L.lines,tr=L.tab=="tr",all=L.shown>=ls.length;
+  app.innerHTML=header(0)+scene(L.day)+`<div class="tabs" role="tablist"><button role="tab" class="${tr?"":"on"}" data-t="story">스토리</button><button role="tab" class="${tr?"on":""}" data-t="tr">번역</button></div>
+  <div id="chat">${ls.slice(0,L.shown).map((l,i)=>`<div class="msg ${l.w=="M"?"me":""}">${av(l.w)}<button class="bub" data-i="${i}"><small>${CH[l.w].n}</small>${esc(l.en)}${tr?`<span class="ko">${esc(l.ko)}</span>`:""}</button></div>`).join("")}</div>
+  ${L.shown==0?`<p class="center j" style="font-size:19px;margin:18px 0 0">미나의 이야기를 들어 볼까요?</p>`:""}
+  <p class="note">${tr?"번역 탭: 한국어 뜻을 함께 보여줘요.":"말풍선을 누르면 다시 들려줘요. 뜻이 궁금하면 번역 탭!"}</p>
+  <div class="row"><button class="big ${all?"mint":""}" id="nx">${L.shown==0?"이야기 시작":all?"듣기 퀴즈로":"다음 대사 듣기"}</button></div>`;
+  bindHeader(story);
+  app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{L.tab=b.dataset.t;story()});
+  app.querySelectorAll(".bub").forEach(b=>b.onclick=()=>{const l=ls[+b.dataset.i];speak(l.en,l.w)});
+  document.getElementById("nx").onclick=()=>{
+    if(all){quizInit();return}
+    const l=ls[L.shown];L.shown++;story();speak(l.en,l.w);
+    const c=document.getElementById("chat").lastElementChild;if(c)try{c.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){c.scrollIntoView()}
+  };
+}
+
+function quizInit(){
+  const ls=L.lines,idx=shuffle(ls.map((_,i)=>i)).slice(0,4),others=[];
+  DAYS.forEach((d,i)=>{if(i!=L.day-1)d.slice(1).forEach(x=>others.push(parse(x)))});
+  L.qs=idx.map((i,k)=>{const l=ls[i];
+    if(k%2==0){const wrong=shuffle(ls.filter((_,j)=>j!=i).map(x=>x.ko)).slice(0,3);return{t:"ko",l,ans:l.ko,opts:shuffle([l.ko].concat(wrong))}}
+    const words=l.en.split(" "),cand=words.map((w,j)=>[w.replace(/[^A-Za-z']/g,""),j]).filter(([w])=>w.length>=3);
+    const [w,j]=cand.length?cand[Math.random()*cand.length|0]:[words[0].replace(/[^A-Za-z']/g,""),0];
+    const pool=[];others.forEach(o=>o.en.split(" ").forEach(x=>{x=x.replace(/[^A-Za-z']/g,"");if(x.length>=3&&x.toLowerCase()!=w.toLowerCase()&&pool.indexOf(x)<0)pool.push(x)}));
+    const shown=words.map((x,n)=>n==j?x.replace(w,"____"):x).join(" ");
+    return{t:"word",l,ans:w,shown,opts:shuffle([w].concat(shuffle(pool).slice(0,3)))}});
+  L.qi=0;L.score=0;quiz();
+}
+function quiz(){
+  const q=L.qs[L.qi];
+  app.innerHTML=header(1)+`<div class="q"><h3>${q.t=="ko"?"잘 듣고 알맞은 뜻을 고르세요":"잘 듣고 빈칸에 들어갈 단어를 고르세요"}</h3>
+  <button class="play" id="pl" aria-label="다시 듣기">${PLAY}</button>
+  ${q.t=="word"?`<p class="blank">${esc(q.shown)}</p>`:""}
+  ${q.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}
+  <p class="fb" id="fb"></p><button class="big mint" id="nq" hidden>${L.qi<3?"다음 문제":"따라 말하기로"}</button></div>
+  <p class="note">문제 ${L.qi+1} / 4 · 재생 버튼은 몇 번이든 눌러도 돼요</p>`;
+  bindHeader(quiz);
+  const p=()=>speak(q.l.en,q.l.w);document.getElementById("pl").onclick=p;p();
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(app.querySelector(".opt.ok"))return;
+    const ok=b.dataset.o==q.ans;if(ok)L.score++;
+    app.querySelectorAll(".opt").forEach(x=>{if(x.dataset.o==q.ans)x.classList.add("ok")});if(!ok)b.classList.add("no");
+    document.getElementById("fb").innerHTML=ok?["완벽해요!","귀가 트였어요!","정답이에요!"][L.qi%3]:`괜찮아요! <span class="s">${esc(q.l.en)}</span>`;
+    const n=document.getElementById("nq");n.hidden=false;try{n.focus({preventScroll:true})}catch(e){}
+    n.scrollIntoView&&n.scrollIntoView({block:"nearest"});
+  });
+  document.getElementById("nq").onclick=()=>{if(L.qi<3){L.qi++;quiz()}else{shadowInit()}};
+}
+
+/* ---------- 따라 말하기 + 발음 점수 ---------- */
+function shadowInit(){
+  let mine=L.lines.filter(l=>l.w=="M");
+  if(mine.length<3)mine=mine.concat(L.lines.filter(l=>l.w!="M")).slice(0,3);
+  L.sh=mine.slice(0,3);L.si=0;L.cnt=0;L.heard=false;L.res=null;L.msg="";L.best=[];shadow();
+}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let micOK=!!SR;
+// 숫자·줄임말·이름 때문에 맞게 말해도 틀린 걸로 나오지 않게 양쪽을 같은 모양으로 바꿔서 비교한다.
+const ONES="zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+const TENS="  twenty thirty forty fifty sixty seventy eighty ninety".split(" ");
+const ORD={1:"first",2:"second",3:"third",4:"fourth",5:"fifth",6:"sixth",7:"seventh",8:"eighth",9:"ninth",10:"tenth",11:"eleventh",12:"twelfth"};
+function nw(n){n=+n;if(n<20)return ONES[n];if(n<100)return TENS[n/10|0]+(n%10?" "+ONES[n%10]:"");if(n<1000)return ONES[n/100|0]+" hundred"+(n%100?" "+nw(n%100):"");
+  if(n<1e6)return nw(n/1000|0)+" thousand"+(n%1000?" "+nw(n%1000):"");return String(n).split("").map(d=>ONES[+d]).join(" ")}
+const CONTR=[[/\bwon't\b/g,"will not"],[/\bcan't\b/g,"can not"],[/\bcannot\b/g,"can not"],[/\blet's\b/g,"let us"],[/n't\b/g," not"],[/'re\b/g," are"],[/'ll\b/g," will"],[/'ve\b/g," have"],[/'d\b/g," would"],[/\bi'm\b/g,"i am"],[/'s\b/g," is"]];
+const SYN={ok:"okay",alright:"all right",wifi:"wi fi",haha:"ha ha",hotdog:"hot dog",cafe:"cafe","café":"cafe",mom:"mom",mum:"mom",goodbye:"bye",gonna:"going to",wanna:"want to",gotta:"got to",ac:"a c",tv:"t v",id:"i d",jfk:"j f k",sim:"sim"};
+const OPT=/^(mina|leo|pip|coco|sam|kim|oh|wow|oops|phew|ha|aw|yay|hmm|um|gosh|hey|so|well)$/;
+function toks(s){
+  s=String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\ba\.?m\.?(?=\s|$)/g,"am").replace(/\bp\.?m\.?(?=\s|$)/g,"pm")
+   .replace(/\$/g," ").replace(/%/g," percent").replace(/(\d+):(\d\d)/g,(m,a,b)=>a+" "+(b=="00"?"":b)).replace(/(\d+)\.(\d+)/g,"$1 $2")
+   .replace(/(\d+)(st|nd|rd|th)\b/g,(m,a)=>ORD[+a]||a).replace(/\d+/g,m=>" "+nw(m)+" ");
+  CONTR.forEach(([r,t])=>{s=s.replace(r,t)});
+  const out=[];s.replace(/[^a-z0-9' ]/g," ").split(/\s+/).forEach(w=>{w=w.replace(/^'+|'+$/g,"");if(!w)return;(SYN[w]||w).split(" ").forEach(x=>x&&out.push(x))});
+  return out;
+}
+function grade(target,heard){
+  const words=target.split(" "),t=[],own=[];
+  words.forEach((w,i)=>toks(w).forEach(x=>{t.push(x);own.push(i)}));
+  const h=toks(heard),m=Array.from({length:t.length+1},()=>new Array(h.length+1).fill(0));
+  for(let i=t.length-1;i>=0;i--)for(let j=h.length-1;j>=0;j--)m[i][j]=t[i]==h[j]?m[i+1][j+1]+1:Math.max(m[i+1][j],m[i][j+1]);
+  const hit=new Set();let i=0,j=0;
+  while(i<t.length&&j<h.length){if(t[i]==h[j]){hit.add(i);i++;j++}else if(m[i+1][j]>=m[i][j+1])i++;else j++}
+  t.forEach((x,k)=>{if(OPT.test(x)&&h.length)hit.add(k)});
+  const okWord=words.map((_,wi)=>{let ok=true;own.forEach((o,k)=>{if(o==wi&&!hit.has(k))ok=false});return ok});
+  const html=words.map((w,wi)=>`<span style="color:${okWord[wi]?"var(--mi)":"var(--co)"};${okWord[wi]?"":"text-decoration:underline wavy"}">${esc(w)}</span>`).join(" ");
+  return{score:Math.round(hit.size/Math.max(t.length,1)*100),html};
+}
+let REC=null,recTimer=0;
+function stopRec(){clearTimeout(recTimer);if(REC){const r=REC;REC=null;try{r.onresult=r.onerror=r.onend=null;r.abort()}catch(e){}}stopSpeak()}
+function mic(l){
+  stopRec();
+  let r;try{r=new SR()}catch(e){micOK=false;L.msg="이 브라우저에서는 마이크를 쓸 수 없어서 직접 세기로 바꿨어요.";shadow();return}
+  REC=r;r.lang="en-US";r.interimResults=false;r.continuous=false;r.maxAlternatives=5;
+  const btn=document.getElementById("rp"),fb=document.getElementById("fb");
+  btn.disabled=true;btn.textContent="듣는 중…";btn.classList.add("on");fb.innerHTML="지금 영어로 말해 보세요!";
+  let got=false;
+  const done=()=>{clearTimeout(recTimer);if(REC===r)REC=null};
+  r.onresult=e=>{if(got)return;got=true;done();const res=e.results[0],alts=[];for(let k=0;k<res.length;k++)alts.push(res[k].transcript);
+    const best=alts.map(a=>Object.assign({a},grade(l.en,a))).sort((x,y)=>y.score-x.score)[0];
+    const pass=best.score>=70;if(pass&&L.cnt<3)L.cnt++;
+    L.res=Object.assign({},best,{pass});L.msg="";try{r.stop()}catch(x){}shadow();
+    if(pass&&L.cnt<3)setTimeout(()=>speak(l.en,l.w),700)};
+  r.onerror=e=>{if(got)return;got=true;done();
+    if(/not-allowed|service-not-allowed|audio-capture/.test(e.error)){micOK=false;
+      L.msg=IOS?"마이크가 꺼져 있어서 직접 세기로 바꿨어요. 아이폰 설정 → Safari → 마이크를 '허용'으로, 설정 → 일반 → 키보드 → '받아쓰기'를 켜면 발음 점수가 나와요.":"마이크가 꺼져 있어서 직접 세기로 바꿨어요. 주소창 옆 자물쇠 → 권한 → 마이크를 '허용'으로 바꾸면 발음 점수가 나와요."}
+    else if(e.error=="network")L.msg="인터넷이 불안정해서 못 들었어요. 와이파이를 확인하고 다시 눌러 주세요.";
+    else L.msg="잘 안 들렸어요. 휴대폰을 입 가까이 대고 조금 더 크게 다시 말해 볼까요?";
+    shadow()};
+  r.onend=()=>{done();if(!got){got=true;L.msg="소리가 안 들렸어요. 버튼을 누르고 바로 말해 보세요.";shadow()}};
+  // 아무 말 없이 계속 기다리는 휴대폰이 있어서 9초 뒤에는 저절로 끝낸다.
+  recTimer=setTimeout(()=>{try{r.stop()}catch(e){}},9000);
+  try{r.start()}catch(e){done();micOK=false;L.msg="마이크를 시작할 수 없어서 직접 세기로 바꿨어요.";shadow()}
+}
+function shadow(){
+  const l=L.sh[L.si];
+  if(micOK)return shadowMic(l);
+  app.innerHTML=header(2)+`<div class="q center">${av(l.w,90)}
+  <h3 style="margin-top:6px">미나처럼 따라 말해 보세요 (${L.si+1}/3)</h3>
+  <p class="say">${esc(l.en)}</p><p class="sayko">${esc(l.ko)}</p>
+  <div class="dots">${[0,1,2].map(i=>`<i class="${i<L.cnt?"on":""}"></i>`).join("")}</div>
+  <div class="row"><button class="ghost" id="ls">듣기</button><button class="ghost ${L.heard&&L.cnt<3?"on":""}" id="rp" ${L.heard?"":"disabled"}>따라 말했어요</button></div>
+  <p class="fb" id="fb">${L.msg?`<span class="s" style="color:var(--mute)">${L.msg}</span>`:""}${L.cnt>=3?"발음 최고예요!":L.heard?"소리 내서 따라 말하고 버튼을 눌러요":"먼저 듣기를 눌러요"}</p>
+  <button class="big mint" id="nx" ${L.cnt>=3?"":"disabled"}>${L.si<2?"다음 문장":"오늘 레슨 완료!"}</button>
+  ${SR?`<button class="ghost" id="mm" style="width:100%;margin-top:10px;font-size:14px">마이크로 발음 점수 받기</button>`:""}</div>
+  <p class="note">원어민 소리 → 바로 따라 말하기, 3번 반복해요.${SR?"":" 이 브라우저는 마이크 채점이 안 돼요. 휴대폰 크롬이나 사파리로 열면 발음 점수가 나와요."}</p>`;
+  bindHeader(shadow);
+  document.getElementById("ls").onclick=()=>{L.heard=true;speak(l.en,l.w);const r=document.getElementById("rp");r.disabled=false;r.classList.toggle("on",L.cnt<3);document.getElementById("fb").textContent="소리 내서 따라 말하고 버튼을 눌러요"};
+  document.getElementById("rp").onclick=()=>{if(L.cnt<3){L.cnt++;L.heard=L.cnt<3;L.msg="";shadow();if(L.cnt<3)setTimeout(()=>speak(l.en,l.w),250)}};
+  document.getElementById("nx").onclick=nextSentence;
+  const mm=document.getElementById("mm");if(mm)mm.onclick=()=>{micOK=true;L.msg="";shadow()};
+}
+function nextSentence(){stopRec();if(L.res)L.best.push(L.res.score);if(L.si<2){L.si++;L.cnt=0;L.res=null;L.msg="";L.heard=false;shadow();window.scrollTo(0,0)}else finish()}
+function shadowMic(l){
+  const R=L.res;
+  app.innerHTML=header(2)+`<div class="q center">${av(l.w,90)}
+  <h3 style="margin-top:6px">미나처럼 말해 보세요 (${L.si+1}/3)</h3>
+  <p class="say">${R?R.html:esc(l.en)}</p><p class="sayko">${esc(l.ko)}</p>
+  ${R?`<p style="margin:6px 0 0;font-weight:800;font-size:18px;color:${R.pass?"var(--mi)":"var(--co)"}">발음 점수 ${R.score}점 ${R.pass?"· 통과!":"· 70점부터 통과예요"}</p><p class="note" style="margin-top:2px">들린 말: “${esc(R.a)}”</p>`:""}
+  <div class="dots">${[0,1,2].map(i=>`<i class="${i<L.cnt?"on":""}"></i>`).join("")}</div>
+  <div class="row"><button class="ghost" id="ls">듣기</button><button class="ghost ${L.cnt<3?"on":""}" id="rp" ${L.cnt>=3?"disabled":""}>말하기 (마이크)</button></div>
+  <p class="fb" id="fb">${L.msg?`<span class="s">${L.msg}</span>`:L.cnt>=3?"발음 최고예요!":R&&!R.pass?"빨간 단어를 신경 써서 다시!":"듣고 → 말하기 버튼 → 영어로 말해요"}</p>
+  <button class="big mint" id="nx" ${L.cnt>=3?"":"disabled"}>${L.si<2?"다음 문장":"오늘 레슨 완료!"}</button>
+  <button class="ghost" id="mn" style="width:100%;margin-top:10px;font-size:14px">마이크 없이 직접 세기</button></div>
+  <p class="note">70점 이상이면 1번 통과, 3번 통과하면 다음 문장으로 가요. 초록은 잘 들린 단어, 빨강은 다시 연습할 단어예요.${IOS?" 아이폰에서 마이크를 쓴 뒤 소리가 작아지면 볼륨 버튼을 올려 주세요.":""}</p>`;
+  bindHeader(shadow);
+  document.getElementById("ls").onclick=()=>{stopRec();speak(l.en,l.w)};
+  document.getElementById("rp").onclick=()=>{stopSpeak();setTimeout(()=>mic(l),IOS?250:0)};
+  document.getElementById("mn").onclick=()=>{stopRec();micOK=false;L.msg="";L.heard=true;shadow()};
+  document.getElementById("nx").onclick=nextSentence;
+}
+
+/* ---------- 완료 ---------- */
+function finish(){
+  stopRec();
+  const t=today(),y=ymd(new Date(Date.now()-864e5));
+  if(S.last!=t){S.streak=S.last==y?S.streak+1:1;S.last=t}
+  if(S.done.indexOf(L.day)<0)S.done.push(L.day);save();
+  const u=Math.floor((L.day-1)/10),avg=L.best.length?Math.round(L.best.reduce((a,b)=>a+b,0)/L.best.length):null;
+  app.innerHTML=`<div class="hero center" style="margin-top:20px"><svg class="scene" viewBox="0 0 360 200" aria-hidden="true"><rect width="360" height="200" fill="${SKY[u]}"/>
+  ${[[40,40,"#ff6f86"],[90,24,"#ffc93c"],[290,30,"#2cc39a"],[320,70,"#ff6f86"],[60,90,"#2cc39a"],[250,16,"#ffc93c"]].map(([x,y,c],i)=>`<rect x="${x}" y="${y}" width="10" height="16" rx="3" fill="${c}" transform="rotate(${i*35} ${x} ${y})"/>`).join("")}
+  <rect y="150" width="360" height="50" fill="${GND[u]}"/>${chr("M",180,100,1.15)}</svg>
+  <h2>Day ${L.day} 완료!</h2><p>듣기 퀴즈 ${L.score}/4${avg!=null?` · 발음 점수 평균 ${avg}점`:" · 따라 말하기 9번"} · 연속 ${S.streak}일</p>
+  <p class="j" style="font-size:19px;color:var(--co);margin-bottom:16px">${L.day==100?"100일 완주를 축하해요! 이제 진짜 여행 가도 되겠어요!":"내일도 미나의 이야기가 이어져요!"}</p>
+  <button class="big" id="hm">홈으로</button></div><p class="ver">${VER}</p>`;
+  document.getElementById("hm").onclick=home;
+  window.scrollTo(0,0);
+}
+
+home();
+})();
+</script>
+</body>
+</html>
