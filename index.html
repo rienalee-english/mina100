@@ -118,7 +118,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--ye);outline-of
 <div class="app" id="app"><p class="center j">이야기책을 펼치는 중…</p></div>
 <script>
 (function(){
-var VER='버전 12월 3일-3';
+var VER='버전 12월 3일-4';
 /* ---------- 캐릭터 ---------- */
 const CH={M:{n:"Mina",k:"bunny"},L:{n:"Leo",k:"bear"},C:{n:"Coco",k:"cat"},S:{n:"Sam",k:"fox"},P:{n:"Pip",k:"peng"}};
 const COL={bunny:"#ffffff",bear:"#c38b5f",cat:"#ffb85c",fox:"#ff8a4c",peng:"#3d4260"};
@@ -360,10 +360,9 @@ const UA=navigator.userAgent||"",IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.
 /* ---------- 홈 ---------- */
 // 휴대폰 브라우저는 휴대폰에 깔린 목소리만 쓸 수 있어서, 목소리가 하나뿐이면 더 받는 방법을 알려 준다.
 function moreVoices(){
-  if(IOS)return `<ol><li>아이폰 <b>설정</b> → <b>손쉬운 사용</b> → <b>읽기 및 말하기</b> → <b>음성</b> → <b>영어</b>로 들어가요.</li>
-   <li>미국 목소리 중 <b>Ava</b>, <b>Zoe</b>, <b>Evan</b>, <b>Nathan</b> 같은 이름을 눌러 <b>향상된 음질</b>(또는 프리미엄)을 내려받아요. 와이파이에서 받는 게 좋아요.</li>
-   <li>사파리를 완전히 닫았다가 다시 열면 이 목록에 새 목소리가 생겨요.</li></ol>
-   <p>아이폰 버전에 따라 사파리가 일부 목소리만 보여 줄 수도 있어요. 그럴 땐 Samantha도 미국 원어민 발음이라 그대로 쓰셔도 괜찮아요.</p>`;
+  // 아이폰은 설정에서 목소리를 더 받아도 사파리·크롬 같은 웹에는 Samantha만 내어 준다 (2026-12-03 실제 아이폰에서 확인).
+  if(IOS)return `<p>아이폰은 웹사이트에서 <b>Samantha</b> 목소리 하나만 쓸 수 있게 막혀 있어요. 설정에서 목소리를 더 받아도 여기에는 나오지 않아요.</p>
+   <p>Samantha도 <b>미국 원어민 발음</b>이라 그대로 공부하셔도 괜찮아요. 천천히 듣고 싶으면 레슨 화면 위의 <b>느리게</b> 버튼을 눌러 보세요.</p>`;
   if(AND)return `<p>안드로이드는 크롬이 휴대폰에 설정된 목소리 하나만 써요. 그 목소리를 휴대폰 설정에서 바꾸면 돼요.</p>
    <ol><li><b>설정</b> → <b>일반</b>(또는 시스템) → <b>글자 읽어주기</b>(또는 텍스트 음성 변환)로 들어가요.</li>
    <li><b>기본 엔진</b>을 <b>Google 음성 인식 및 합성</b>으로 바꿔요.</li>
@@ -381,8 +380,8 @@ function voiceBox(){
   if(!synth)return `<p class="warn">이 브라우저에서는 영어 소리가 나오지 않아요. <b>${IOS?"사파리":"크롬"}</b>로 이 링크를 열어 주세요.</p>`;
   const one=voices.length<=1;
   return `<div class="voice" data-n="${voices.length}"><label for="vs">미국 원어민 목소리</label><div class="vr"><select id="vs"></select><button class="ghost" id="vt">들어 보기</button></div>
-  <p class="vnote">${voices.length?`이 휴대폰에 있는 미국 목소리: <b>${voices.length}개</b>${one?" (지금은 하나뿐이에요)":" · 눌러서 바꿀 수 있어요"}`:"미국 목소리를 찾는 중이에요. 이 글이 계속 보이면 아래 방법으로 목소리를 받아 주세요."}</p>
-  <details${one?" open":""}><summary>목소리 더 받는 방법</summary>${moreVoices()}</details></div>`;
+  <p class="vnote">${voices.length?`이 휴대폰에 있는 미국 목소리: <b>${voices.length}개</b>${one?" (지금은 하나뿐이에요)":" · 눌러서 바꿀 수 있어요"}`:(IOS?"미국 목소리를 찾는 중이에요.":"미국 목소리를 찾는 중이에요. 이 글이 계속 보이면 아래 방법으로 목소리를 받아 주세요.")}</p>
+  <details${one&&!IOS?" open":""}><summary>${IOS?"아이폰은 왜 목소리가 하나예요?":"목소리 더 받는 방법"}</summary>${moreVoices()}</details></div>`;
 }
 function home(){
   stopSpeak();
